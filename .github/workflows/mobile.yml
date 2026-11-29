@@ -157,7 +157,7 @@ jobs:
           channel: stable
           cache: true
       - if: matrix.platform == 'linux'
-        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev libgeoclue-2-dev libbluetooth-dev libudev-dev xvfb
+        run: sudo apt-get update && sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev libgeoclue-2-dev libbluetooth-dev libudev-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev xvfb
       - run: flutter pub get --enforce-lockfile
       - if: matrix.platform == 'macos'
         name: Select Xcode 26.2 and Swift Package Manager

@@ -20,6 +20,7 @@ import 'screens/note_editor.dart';
 import 'screens/catalog_screen.dart';
 import 'screens/account_screen.dart';
 import 'screens/browser_screen.dart';
+import 'screens/leisure_screen.dart';
 import 'widgets/common.dart';
 import 'widgets/app_theme.dart';
 import 'services/self_test_native.dart'
@@ -145,13 +146,21 @@ class _OffgridAppState extends State<OffgridApp> {
   );
 }
 
-const _labels = ['Головна', 'Знання', 'Помічник', 'Карта', 'Зв’язок'];
+const _labels = [
+  'Головна',
+  'Знання',
+  'Помічник',
+  'Карта',
+  'Зв’язок',
+  'Дозвілля',
+];
 const _icons = [
   Icons.grid_view_outlined,
   Icons.menu_book_outlined,
   Icons.auto_awesome_outlined,
   Icons.map_outlined,
   Icons.forum_outlined,
+  Icons.sports_esports_outlined,
 ];
 const _selectedIcons = [
   Icons.grid_view_rounded,
@@ -159,6 +168,7 @@ const _selectedIcons = [
   Icons.auto_awesome_rounded,
   Icons.map_rounded,
   Icons.forum_rounded,
+  Icons.sports_esports,
 ];
 
 class OffgridShell extends StatefulWidget {
@@ -263,6 +273,9 @@ class _OffgridShellState extends State<OffgridShell>
         services.account.locallyAccessible) {
       services.account.lock();
     }
+    if (state != AppLifecycleState.resumed) {
+      services.music.pause().ignore();
+    }
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.detached) {
       services.streets.cancelDownload();
@@ -308,7 +321,8 @@ class _OffgridShellState extends State<OffgridShell>
       openPacks: _packs,
     ),
     3 => MapScreen(services: services, navigate: _navigate),
-    _ => MessagesScreen(services: services),
+    4 => MessagesScreen(services: services),
+    _ => LeisureScreen(music: services.music),
   };
 
   @override
@@ -320,7 +334,7 @@ class _OffgridShellState extends State<OffgridShell>
           unawaited(editNote(context, widget.store)),
       const SingleActivator(LogicalKeyboardKey.keyN, meta: true): () =>
           unawaited(editNote(context, widget.store)),
-      for (var i = 0; i < 5; i++)
+      for (var i = 0; i < _labels.length; i++)
         SingleActivator(
           const [
             LogicalKeyboardKey.digit1,
@@ -328,6 +342,7 @@ class _OffgridShellState extends State<OffgridShell>
             LogicalKeyboardKey.digit3,
             LogicalKeyboardKey.digit4,
             LogicalKeyboardKey.digit5,
+            LogicalKeyboardKey.digit6,
           ][i],
           alt: Theme.of(context).platform != TargetPlatform.macOS,
           meta: Theme.of(context).platform == TargetPlatform.macOS,
@@ -355,7 +370,7 @@ class _OffgridShellState extends State<OffgridShell>
                   child: IndexedStack(
                     index: _tab,
                     children: [
-                      for (var i = 0; i < 5; i++)
+                      for (var i = 0; i < _labels.length; i++)
                         _visited.contains(i)
                             ? _page(i)
                             : const SizedBox.shrink(),
@@ -519,7 +534,7 @@ class _OffgridShellState extends State<OffgridShell>
                                   ? null
                                   : NavigationRailLabelType.all,
                               destinations: [
-                                for (var i = 0; i < 5; i++)
+                                for (var i = 0; i < _labels.length; i++)
                                   NavigationRailDestination(
                                     icon: Icon(_icons[i]),
                                     selectedIcon: Icon(_selectedIcons[i]),
@@ -544,7 +559,7 @@ class _OffgridShellState extends State<OffgridShell>
                                   .onlyShowSelected
                             : null,
                         destinations: [
-                          for (var i = 0; i < 5; i++)
+                          for (var i = 0; i < _labels.length; i++)
                             NavigationDestination(
                               icon: Icon(_icons[i]),
                               selectedIcon: Icon(_selectedIcons[i]),

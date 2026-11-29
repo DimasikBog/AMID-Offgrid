@@ -8,6 +8,7 @@ import 'account_service.dart';
 import 'radio_dock.dart';
 import 'radio_transport_factory.dart';
 import 'street_service.dart';
+import 'music_library.dart';
 
 class Services {
   Services(this.store) {
@@ -19,6 +20,7 @@ class Services {
     account = AccountService(store: store);
     streets = StreetService(store);
     radioDock = RadioDockService(store, createRadioTransport());
+    music = MusicLibrary(store.backend.directory);
   }
   final AppStore store;
   late final CatalogService catalog;
@@ -27,9 +29,11 @@ class Services {
   late final RadioDockService radioDock;
   late final AssistantService assistant;
   late final ImportService files;
+  late final MusicLibrary music;
   late final StarterSetup setup;
   late final NearbyService nearby;
   void dispose() {
+    music.dispose();
     streets.dispose();
     radioDock.dispose();
     account.dispose();

@@ -12,6 +12,7 @@ code; Wear OS and watchOS have separate limited companion apps.
 
 ## What works
 
+- Ten built-in offline games and a local audio player with Commons music search.
 - Eighteen offline themes, light/dark previews and four style collections.
 - Offline library, notes, search, favorites and portable backups.
 - Street maps, saved regional areas, personal points and map styles.

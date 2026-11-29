@@ -3,6 +3,7 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  audioplayers_windows
   bluetooth_low_energy_windows
   geolocator_windows
   share_plus
