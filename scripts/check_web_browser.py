@@ -3,6 +3,8 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
+import re
+import wave
 from pathlib import Path
 import shutil
 import sys
@@ -34,6 +36,91 @@ def wait_until(page, predicate, timeout=45):
     raise AssertionError('Browser condition did not become true: ' + str(detail))
 
 
+def check_leisure(page, context, url, root):
+    # Observe actual media playback, including detached HTMLAudioElements.
+    probe = '''() => {
+      window.__amidAudio=[];
+      const play=HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play=function(...args) {
+        if(!window.__amidAudio.includes(this)) window.__amidAudio.push(this);
+        return play.apply(this,args);
+      };
+    }'''
+    context.add_init_script('(' + probe + ')()')
+    page.evaluate(probe)
+
+    def semantics():
+        expect(page.locator('#startup')).to_have_js_property('hidden', True)
+        placeholder = page.locator('flt-semantics-placeholder')
+        if placeholder.count():
+            placeholder.dispatch_event('click')
+
+    def leisure():
+        page.get_by_role('tab', name='Дозвілля', exact=True).click(force=True)
+        expect(page.get_by_role('tab', name='Ігри', exact=True)).to_be_visible()
+        page.wait_for_timeout(350)
+
+    def reveal(name):
+        target = page.get_by_role('button', name=re.compile('^' + re.escape(name)))
+        for _ in range(30):
+            if target.count() and target.is_visible():
+                return target
+            page.mouse.move(190, 580)
+            page.mouse.wheel(0, 400)
+            page.wait_for_timeout(100)
+        raise AssertionError('Unreachable game: ' + name)
+
+    semantics()
+    leisure()
+    for name in ['Хрестики-нулики', 'Знайди пари', '2048', 'Сапер', 'П’ятнашки',
+                 'Судоку', 'Змійка', 'Повтори ритм', 'Вимкни світло', 'Вгадай слово']:
+        reveal(name).click(force=True)
+        expect(page.get_by_role('heading', name=name, exact=True)).to_be_visible()
+        if name == 'Хрестики-нулики':
+            page.get_by_role('button', name='Клітинка 1: порожня', exact=True).click(force=True)
+            expect(page.locator('body')).to_contain_text('Хід: O')
+        page.get_by_role('button', name=re.compile('^Назад')).dispatch_event('click')
+        expect(page.get_by_role('tab', name='Ігри', exact=True)).to_be_visible()
+        page.wait_for_timeout(350)
+
+    def music():
+        page.get_by_role('tab', name='Музика', exact=True).click(force=True)
+        expect(page.get_by_role('button', name='Додати з файлів', exact=True)).to_be_enabled()
+        page.wait_for_timeout(250)
+
+    music()
+    sample = root / 'AMID_browser_probe.wav'
+    with wave.open(str(sample), 'wb') as sound:
+        sound.setparams((1, 2, 8000, 0, 'NONE', 'not compressed'))
+        sound.writeframes(b'\0\0' * 8000 * 6)
+    with page.expect_file_chooser() as chooser:
+        page.get_by_role('button', name='Додати з файлів', exact=True).click(force=True)
+    chooser.value.set_files(str(sample))
+    play = page.get_by_role('button', name='Грати AMID_browser_probe.wav', exact=True)
+    expect(play).to_be_visible()
+    play.click(force=True)
+    wait_until(page, '() => window.__amidAudio.some(a => !a.paused && a.currentTime > 0.1)')
+    page.get_by_role('button', name='Пауза', exact=True).click(force=True)
+    wait_until(page, '() => window.__amidAudio.every(a => a.paused)')
+    context.set_offline(True)
+    page.reload(wait_until='domcontentloaded')
+    semantics()
+    leisure()
+    music()
+    expect(play).to_be_visible()
+    play.click(force=True)
+    wait_until(page, '() => window.__amidAudio.some(a => !a.paused && a.currentTime > 0.1)')
+    if os.environ.get('AMID_BROWSER_EVIDENCE'):
+        evidence = Path(os.environ['AMID_BROWSER_EVIDENCE'])
+        evidence.mkdir(parents=True, exist_ok=True)
+        page.screenshot(path=str(evidence / 'music-offline-phone.png'))
+    page.get_by_role('button', name='Пауза', exact=True).click(force=True)
+    context.set_offline(False)
+    page.goto(url)
+    expect(page.locator('#startup')).to_have_js_property('hidden', True)
+    print('PASS actual Chromium: ten games, WAV import/playback and offline audio after reload', flush=True)
+
+
 def check(build):
     with tempfile.TemporaryDirectory(prefix='amid-pwa-browser-') as directory:
         root = Path(directory)
@@ -62,6 +149,7 @@ def check(build):
                 assert bounds and bounds['y'] >= 44 and bounds['width'] == 390
                 # Opaque synthetic marker, no personal data or existing profile.
                 page.evaluate('localStorage.setItem("amid-web-integration", "preserve-me")')
+                check_leisure(page, context, url, root)
                 context.set_offline(True)
                 page.reload(wait_until='domcontentloaded')
                 expect(page.locator('#startup')).to_have_js_property('hidden', True)

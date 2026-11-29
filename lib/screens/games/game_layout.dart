@@ -69,11 +69,15 @@ class GameGrid extends StatelessWidget {
     required this.tap,
     this.selected,
     this.enabled,
+    this.icon,
+    this.interactive = true,
   });
   final int count, columns;
   final String Function(int) label;
   final VoidCallback Function(int) tap;
   final bool Function(int)? selected, enabled;
+  final IconData? Function(int)? icon;
+  final bool interactive;
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -96,11 +100,13 @@ class GameGrid extends StatelessWidget {
                     width: side,
                     height: side,
                     child: Semantics(
-                      button: true,
+                      button: interactive,
                       label:
                           'Клітинка ${i + 1}: ${label(i).isEmpty ? 'порожня' : label(i)}',
                       excludeSemantics: true,
-                      onTap: enabled?.call(i) == false ? null : tap(i),
+                      onTap: !interactive || enabled?.call(i) == false
+                          ? null
+                          : tap(i),
                       selected: selected?.call(i),
                       child: Material(
                         color: selected?.call(i) == true
@@ -109,18 +115,29 @@ class GameGrid extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                         child: InkWell(
                           key: ValueKey('game-cell-$i'),
-                          onTap: enabled?.call(i) == false ? null : tap(i),
+                          onTap: !interactive || enabled?.call(i) == false
+                              ? null
+                              : tap(i),
                           borderRadius: BorderRadius.circular(6),
                           child: Center(
-                            child: Text(
-                              label(i),
-                              maxLines: 1,
-                              style: TextStyle(
-                                fontSize: (side * .38 / scale).clamp(9.0, 26.0),
-                                fontWeight: FontWeight.w600,
-                                color: colors.onSurface,
-                              ),
-                            ),
+                            child: icon?.call(i) != null
+                                ? Icon(
+                                    icon!(i),
+                                    size: side * .5,
+                                    color: colors.onSurface,
+                                  )
+                                : Text(
+                                    label(i),
+                                    maxLines: 1,
+                                    style: TextStyle(
+                                      fontSize: (side * .38 / scale).clamp(
+                                        9.0,
+                                        26.0,
+                                      ),
+                                      fontWeight: FontWeight.w600,
+                                      color: colors.onSurface,
+                                    ),
+                                  ),
                           ),
                         ),
                       ),

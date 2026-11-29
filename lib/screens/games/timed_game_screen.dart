@@ -139,10 +139,16 @@ class _TimedGameScreenState extends State<TimedGameScreen>
                   count: 100,
                   columns: 10,
                   label: (i) => i == snake.food
-                      ? '●'
+                      ? 'Їжа'
                       : i == snake.body.first
-                      ? '◆'
+                      ? 'Голова'
                       : '',
+                  interactive: false,
+                  icon: (i) => i == snake.food
+                      ? Icons.circle_outlined
+                      : i == snake.body.first
+                      ? Icons.navigation
+                      : null,
                   selected: snake.body.contains,
                   tap: (i) => () {},
                 ),

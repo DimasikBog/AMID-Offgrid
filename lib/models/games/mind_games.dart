@@ -142,7 +142,7 @@ class WordPuzzle {
   bool get finished => won || mistakes >= 7;
   String get display => word
       .split('')
-      .map((c) => guessed.contains(c) || finished ? c : '＿')
+      .map((c) => guessed.contains(c) || finished ? c : '_')
       .join(' ');
   void guess(String c) {
     if (!finished && c.length == 1 && alphabet.contains(c)) guessed.add(c);

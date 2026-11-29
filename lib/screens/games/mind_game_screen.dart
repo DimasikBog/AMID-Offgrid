@@ -60,8 +60,29 @@ class _MindGameScreenState extends State<MindGameScreen> {
             count: 16,
             columns: 4,
             label: (i) => memory.matched.contains(i) || memory.open.contains(i)
-                ? ['☀', '☂', '★', '♫', '☘', '◆', '♥', '☾'][memory.cards[i]]
+                ? [
+                    'Сонце',
+                    'Парасолька',
+                    'Зірка',
+                    'Нота',
+                    'Листок',
+                    'Ромб',
+                    'Серце',
+                    'Місяць',
+                  ][memory.cards[i]]
                 : '?',
+            icon: (i) => memory.matched.contains(i) || memory.open.contains(i)
+                ? [
+                    Icons.wb_sunny_outlined,
+                    Icons.umbrella_outlined,
+                    Icons.star_outline,
+                    Icons.music_note,
+                    Icons.eco_outlined,
+                    Icons.diamond_outlined,
+                    Icons.favorite_border,
+                    Icons.nightlight_round,
+                  ][memory.cards[i]]
+                : null,
             selected: (i) => memory.matched.contains(i),
             tap: (i) =>
                 () => flip(i),
@@ -88,12 +109,17 @@ class _MindGameScreenState extends State<MindGameScreen> {
             count: 64,
             columns: 8,
             label: (i) => mines.lost && mines.mines.contains(i)
-                ? '✹'
+                ? 'Міна'
                 : mines.flags.contains(i)
-                ? '⚑'
+                ? 'Прапорець'
                 : mines.revealed.contains(i)
                 ? (mines.nearby(i) == 0 ? '·' : '${mines.nearby(i)}')
                 : '',
+            icon: (i) => mines.lost && mines.mines.contains(i)
+                ? Icons.warning_amber
+                : mines.flags.contains(i)
+                ? Icons.flag
+                : null,
             selected: mines.revealed.contains,
             tap: (i) =>
                 () =>

@@ -66,7 +66,8 @@ class _BoardGameScreenState extends State<BoardGameScreen> {
         GameGrid(
           count: 25,
           columns: 5,
-          label: (i) => lights.cells[i] ? '●' : '',
+          label: (i) => lights.cells[i] ? 'Увімкнено' : '',
+          icon: (i) => lights.cells[i] ? Icons.lightbulb_outline : null,
           selected: (i) => lights.cells[i],
           tap: (i) =>
               () => setState(() => lights.toggle(i)),
@@ -81,6 +82,7 @@ class _BoardGameScreenState extends State<BoardGameScreen> {
         GameGrid(
           count: 16,
           columns: 4,
+          interactive: false,
           label: (i) => merge.cells[i] == 0 ? '' : merge.cells[i].toString(),
           selected: (i) => merge.cells[i] >= 128,
           tap: (i) => () {},
