@@ -51,7 +51,10 @@ class Panel extends StatelessWidget {
     decoration: BoxDecoration(
       color: color ?? Theme.of(context).colorScheme.surfaceContainerLow,
       gradient: gradient,
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: switch (Theme.of(context).cardTheme.shape) {
+        RoundedRectangleBorder(:final borderRadius) => borderRadius,
+        _ => BorderRadius.circular(22),
+      },
       border: Border.all(
         color: Theme.of(context).colorScheme.outlineVariant
             .withValues(alpha: .55),

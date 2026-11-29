@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../models/data.dart';
+import '../models/appearance.dart';
 import '../services/services.dart';
 import '../widgets/common.dart';
 import '../widgets/password_dialog.dart';
@@ -289,7 +290,9 @@ class PacksScreen extends StatelessWidget {
                 ),
               ),
               icon: const Icon(Icons.palette_outlined),
-              label: const Text('Стилі оформлення · 10 варіантів'),
+              label: Text(
+                'Стилі оформлення · ${appearancePresets.length} варіантів',
+              ),
             ),
             const SizedBox(height: 12),
             DropdownButton<String>(
