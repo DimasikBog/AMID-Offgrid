@@ -1,7 +1,7 @@
 name: amid_offgrid
 description: Native offline knowledge, local AI, maps and nearby communication.
 publish_to: none
-version: 0.11.0+20
+version: 0.12.0+21
 environment:
   sdk: '>=3.13.0 <4.0.0'
 dependencies:
@@ -36,6 +36,7 @@ dependencies:
   html: 0.15.7
   webview_flutter: 4.14.1
   flutter_map_vector_tiles: 2.12.0
+  audioplayers: 6.8.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
