@@ -2,187 +2,196 @@ import 'package:flutter/material.dart';
 
 import '../models/appearance.dart';
 import '../services/store.dart';
-import '../widgets/app_theme.dart';
+import '../widgets/appearance_preview.dart';
+import '../widgets/appearance_style_card.dart';
 import '../widgets/common.dart';
 
-class AppearanceScreen extends StatelessWidget {
+class AppearanceScreen extends StatefulWidget {
   const AppearanceScreen({super.key, required this.store});
   final AppStore store;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Твій стиль')),
-    body: ListenableBuilder(
-      listenable: store,
-      builder: (context, _) => Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 900),
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-            children: [
-              Text(
-                'AMID під тебе',
-                style: Theme.of(context).textTheme.headlineMedium,
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                'Обирай настрій інтерфейсу. Світлий або темний режим налаштовується окремо. Вибір зберігається без мережі та в активному офлайн-профілі.',
-              ),
-              const Section('Світло'),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final entry in {
-                    'system': 'Як на пристрої',
-                    'light': 'Світлий',
-                    'dark': 'Темний',
-                  }.entries)
-                    ChoiceChip(
-                      label: Text(entry.value),
-                      selected: store.themePreference == entry.key,
-                      onSelected: (_) => guarded(
-                        context,
-                        () => store.setThemePreference(entry.key),
-                      ),
-                    ),
-                ],
-              ),
-              const Section('Колекція стилів'),
-              LayoutBuilder(
-                builder: (context, box) {
-                  final largeText =
-                      MediaQuery.textScalerOf(context).scale(16) > 24;
-                  final columns = box.maxWidth >= 740
-                      ? 3
-                      : box.maxWidth >= 500 && !largeText
-                      ? 2
-                      : 1;
-                  final width = (box.maxWidth - (columns - 1) * 12) / columns;
-                  return Wrap(
-                    spacing: 12,
-                    runSpacing: 12,
-                    children: [
-                      for (final preset in appearancePresets)
-                        SizedBox(
-                          width: width,
-                          child: _StyleCard(
-                            preset: preset,
-                            selected: store.themeStyle == preset.id,
-                            onTap: () => guarded(
-                              context,
-                              () => store.setThemeStyle(preset.id),
-                            ),
-                          ),
-                        ),
-                    ],
-                  );
-                },
-              ),
-              const SizedBox(height: 20),
-              const Text(
-                'Стилі не змінюють твої карти, моделі, файли чи дозволи. Розмір тексту читача можна налаштувати окремо у матеріалах.',
-              ),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
+  State<AppearanceScreen> createState() => _AppearanceScreenState();
 }
 
-class _StyleCard extends StatelessWidget {
-  const _StyleCard({
-    required this.preset,
-    required this.selected,
-    required this.onTap,
-  });
-  final AppearancePreset preset;
-  final bool selected;
-  final VoidCallback onTap;
+class _AppearanceScreenState extends State<AppearanceScreen> {
+  final _scroll = ScrollController();
+  AppearanceCollection? _collection;
+  bool _saving = false;
+
   @override
-  Widget build(BuildContext context) {
-    final preview = offgridTheme(Brightness.dark, style: preset.id).colorScheme;
-    final colors = Theme.of(context).colorScheme;
-    return Semantics(
-      selected: selected,
-      button: true,
-      label: preset.name,
-      child: Material(
-        color: colors.surfaceContainerLow,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(preset.radius),
-          side: BorderSide(
-            color: selected ? colors.primary : colors.outlineVariant,
-            width: selected ? 2 : 1,
-          ),
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save(Future<dynamic> Function() action) async {
+    if (_saving) return;
+    setState(() => _saving = true);
+    try {
+      await guarded(context, action);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      title: const Text('Твій стиль'),
+      actions: [
+        IconButton(
+          tooltip: 'Показати попередній вигляд',
+          onPressed: () {
+            if (!_scroll.hasClients) return;
+            if (MediaQuery.disableAnimationsOf(context)) {
+              _scroll.jumpTo(0);
+              return;
+            }
+            _scroll.animateTo(
+              0,
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOut,
+            );
+          },
+          icon: const Icon(Icons.vertical_align_top_rounded),
         ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          key: ValueKey('appearance-${preset.id}'),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        const SizedBox(width: 8),
+      ],
+    ),
+    body: ListenableBuilder(
+      listenable: widget.store,
+      builder: (context, _) {
+        final store = widget.store;
+        final brightness = switch (store.themePreference) {
+          'light' => Brightness.light,
+          'dark' => Brightness.dark,
+          _ => MediaQuery.platformBrightnessOf(context),
+        };
+        final selected = appearancePreset(store.themeStyle);
+        final presets = appearancePresets.where(
+          (preset) => _collection == null || preset.collection == _collection,
+        );
+        return Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1000),
+            child: ListView(
+              controller: _scroll,
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
               children: [
-                Container(
-                  height: 66,
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: preview.surface,
-                    borderRadius: BorderRadius.circular(preset.radius),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        preset.id == 'cyberpunk'
-                            ? Icons.bolt
-                            : Icons.explore_outlined,
-                        color: preview.primary,
-                        size: 30,
+                Text(
+                  'Простір у твоєму стилі',
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  '${appearancePresets.length} тем. Від тихої природи до неону — усі доступні без мережі.',
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
+                const SizedBox(height: 20),
+                AppearancePreview(preset: selected, brightness: brightness),
+                const Section('Світло'),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final entry in {
+                      'system': (
+                        'Як на пристрої',
+                        Icons.brightness_auto_outlined,
                       ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              width: 95,
-                              height: 6,
-                              color: preview.primary,
-                            ),
-                            const SizedBox(height: 8),
-                            Container(
-                              width: 62,
-                              height: 5,
-                              color: preview.secondary,
-                            ),
-                          ],
-                        ),
+                      'light': ('Світлий', Icons.light_mode_outlined),
+                      'dark': ('Темний', Icons.dark_mode_outlined),
+                    }.entries)
+                      ChoiceChip(
+                        key: ValueKey('appearance-mode-${entry.key}'),
+                        avatar: Icon(entry.value.$2, size: 18),
+                        label: Text(entry.value.$1),
+                        selected: store.themePreference == entry.key,
+                        onSelected: _saving
+                            ? null
+                            : (_) => _save(
+                                () => store.setThemePreference(entry.key),
+                              ),
                       ),
-                      if (selected)
-                        Icon(Icons.check_circle, color: preview.primary),
-                    ],
-                  ),
+                  ],
                 ),
                 const SizedBox(height: 12),
-                Text(
-                  preset.name,
-                  style: Theme.of(context).textTheme.titleMedium,
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    _saving
+                        ? 'Зберігаємо оформлення…'
+                        : 'Вибрано: ${selected.name}. Збережено на пристрої.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  preset.description,
-                  style: Theme.of(context).textTheme.bodySmall,
+                const Section('Колекція стилів'),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    ChoiceChip(
+                      key: const ValueKey('appearance-filter-all'),
+                      label: Text('Усі · ${appearancePresets.length}'),
+                      selected: _collection == null,
+                      onSelected: (_) => setState(() => _collection = null),
+                    ),
+                    for (final collection in AppearanceCollection.values)
+                      ChoiceChip(
+                        key: ValueKey('appearance-filter-${collection.name}'),
+                        label: Text(collection.label),
+                        selected: _collection == collection,
+                        onSelected: (_) =>
+                            setState(() => _collection = collection),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                LayoutBuilder(
+                  builder: (context, box) {
+                    final largeText =
+                        MediaQuery.textScalerOf(context).scale(16) > 24;
+                    final columns = largeText
+                        ? 1
+                        : box.maxWidth >= 840
+                        ? 3
+                        : box.maxWidth >= 540
+                        ? 2
+                        : 1;
+                    final width = (box.maxWidth - (columns - 1) * 12) / columns;
+                    return Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        for (final preset in presets)
+                          SizedBox(
+                            width: width,
+                            child: AppearanceStyleCard(
+                              preset: preset,
+                              brightness: brightness,
+                              selected: store.themeStyle == preset.id,
+                              onTap: _saving
+                                  ? null
+                                  : () => _save(
+                                      () => store.setThemeStyle(preset.id),
+                                    ),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(height: 24),
+                const Text(
+                  'Оформлення зберігається без мережі та в активному офлайн-профілі. Карти, моделі й дозволи залишаються твоїми. Масштаб тексту читача налаштовується у матеріалах.',
                 ),
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
+        );
+      },
+    ),
+  );
 }

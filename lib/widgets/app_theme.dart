@@ -5,10 +5,7 @@ import '../models/appearance.dart';
 
 ThemeData offgridTheme(Brightness brightness, {String style = 'forest'}) {
   final dark = brightness == Brightness.dark;
-  final preset = appearancePresets.firstWhere(
-    (p) => p.id == style,
-    orElse: () => appearancePresets.first,
-  );
+  final preset = appearancePreset(style);
   final radius = preset.radius;
   final colors =
       ColorScheme.fromSeed(
@@ -30,7 +27,7 @@ ThemeData offgridTheme(Brightness brightness, {String style = 'forest'}) {
             ? const Color(0xffafc0b5)
             : const Color(0xff596b60),
       );
-  final scheme = style == 'forest'
+  final scheme = preset.id == 'forest'
       ? colors
       : ColorScheme.fromSeed(
           seedColor: Color(preset.seed),
@@ -65,6 +62,23 @@ ThemeData offgridTheme(Brightness brightness, {String style = 'forest'}) {
       toolbarHeight: 72,
       elevation: 0,
     ),
+    cardTheme: CardThemeData(
+      color: scheme.surfaceContainerLow,
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(
+          preset.id == 'forest' ? 22 : radius,
+        ),
+        side: BorderSide(color: scheme.outlineVariant),
+      ),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: scheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(radius),
+      ),
+    ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: scheme.surfaceContainerLow,
@@ -78,6 +92,9 @@ ThemeData offgridTheme(Brightness brightness, {String style = 'forest'}) {
       backgroundColor: scheme.surfaceContainerLow,
       indicatorColor: scheme.primaryContainer,
       height: 78,
+      indicatorShape: preset.id == 'forest'
+          ? null
+          : RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
       labelTextStyle: WidgetStateProperty.resolveWith(
         (states) => TextStyle(
           fontSize: 11,
@@ -93,6 +110,9 @@ ThemeData offgridTheme(Brightness brightness, {String style = 'forest'}) {
     navigationRailTheme: NavigationRailThemeData(
       backgroundColor: scheme.surface,
       indicatorColor: scheme.primaryContainer,
+      indicatorShape: preset.id == 'forest'
+          ? null
+          : RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
       selectedIconTheme: IconThemeData(color: scheme.primary),
       unselectedIconTheme: IconThemeData(color: scheme.onSurfaceVariant),
       selectedLabelTextStyle: TextStyle(
