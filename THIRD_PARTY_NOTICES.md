@@ -29,3 +29,11 @@ relicense Flutter, Gradle, plugins, native dependencies, Natural Earth or
 user-imported materials. Their original terms and notices continue to apply.
 Before store publication audit the complete native dependency notices and
 attribution requirements against the final built artifacts.
+
+## Music player and user audio
+
+Audio playback uses [audioplayers](https://pub.dev/packages/audioplayers) (MIT).
+The app does not bundle commercial music. Imported audio retains its own rights.
+Wikimedia Commons downloads retain source, author and license metadata (CC BY,
+CC BY-SA, CC0 or public-domain declarations); these are not relicensed as MIT.
+See [music guide](docs/GAMES_AND_MUSIC.md).
