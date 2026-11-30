@@ -144,17 +144,19 @@ class RouteLeg {
 }
 
 class RouteNetwork {
-  RouteNetwork._(this.nodes, this.edges, this.synthetic);
+  RouteNetwork._(this.nodes, this.edges, this.synthetic, this.profile);
   static const maxNodes = 10000, maxEdges = 30000, maxViaPoints = 100000;
   final Map<String, RouteNode> nodes;
   final List<RouteEdge> edges;
   final bool synthetic;
+  final String? profile;
 
   factory RouteNetwork.parse(Object? value) {
     final data = _object(value),
         rawNodes = data['nodes'],
         rawEdges = data['edges'];
-    if (data['format'] != 'AMID_ROUTE_NETWORK' ||
+    if ((data['profile'] != null && data['profile'] != 'foot') ||
+        data['format'] != 'AMID_ROUTE_NETWORK' ||
         data['version'] != 1 ||
         data['synthetic'] is! bool ||
         rawNodes is! List ||
@@ -228,6 +230,7 @@ class RouteNetwork {
       Map.unmodifiable(nodes),
       List.unmodifiable(edges),
       data['synthetic'] as bool,
+      data['profile'] as String?,
     );
   }
 
@@ -235,9 +238,138 @@ class RouteNetwork {
     'format': 'AMID_ROUTE_NETWORK',
     'version': 1,
     'synthetic': synthetic,
+    if (profile != null) 'profile': profile,
     'nodes': nodes.values.map((n) => n.toJson()).toList(),
     'edges': edges.map((e) => e.toJson()).toList(),
   };
+
+  /// Attach coordinates to real edge geometry. Split edges retain direction;
+  /// proximity alone never creates a connection between different OSM IDs.
+  OfflineRoute betweenCoordinates(RoutePoint from, RoutePoint to) {
+    RoutePoint.parse(from.toJson());
+    RoutePoint.parse(to.toJson());
+    final start = _snap(from), finish = _snap(to);
+    final expanded = {...nodes};
+    String unique(String name) {
+      var id = name, suffix = 0;
+      while (expanded.containsKey(id)) {
+        id = '$name-${++suffix}';
+      }
+      return id;
+    }
+
+    String attach(_Snap snap, String name) {
+      if (snap.along < .01) return snap.edge.from;
+      if (snap.edge.meters - snap.along < .01) return snap.edge.to;
+      final id = unique(name);
+      expanded[id] = RouteNode(id, name, snap.point);
+      return id;
+    }
+
+    final fromId = attach(start, 'Початок'), toId = attach(finish, 'Фініш');
+    if (fromId == toId ||
+        (identical(start.edge, finish.edge) &&
+            (start.along - finish.along).abs() < .01)) {
+      throw const FormatException('Обери різні точки на мережі шляхів.');
+    }
+    final split = <RouteEdge>[];
+    final edgeIds = edges.map((e) => e.id).toSet();
+    var serial = 0;
+    for (final edge in edges) {
+      if (!identical(edge, start.edge) && !identical(edge, finish.edge)) {
+        split.add(edge);
+        continue;
+      }
+      final cuts = <(double, String, RoutePoint)>[
+        (0, edge.from, edge.points.first),
+        if (identical(edge, start.edge) &&
+            fromId != edge.from &&
+            fromId != edge.to)
+          (start.along, fromId, start.point),
+        if (identical(edge, finish.edge) &&
+            toId != edge.from &&
+            toId != edge.to)
+          (finish.along, toId, finish.point),
+        (edge.meters, edge.to, edge.points.last),
+      ]..sort((a, b) => a.$1.compareTo(b.$1));
+      final cumulative = [0.0];
+      for (var i = 1; i < edge.points.length; i++) {
+        cumulative.add(
+          cumulative.last + edge.points[i - 1].metersTo(edge.points[i]),
+        );
+      }
+      for (var i = 1; i < cuts.length; i++) {
+        final a = cuts[i - 1], b = cuts[i];
+        final points = [
+          a.$3,
+          for (var j = 1; j < edge.points.length - 1; j++)
+            if (cumulative[j] > a.$1 && cumulative[j] < b.$1) edge.points[j],
+          b.$3,
+        ];
+        final length = _length(points);
+        var id = 'split-${serial++}';
+        while (edgeIds.contains(id)) {
+          id = 'split-${serial++}';
+        }
+        edgeIds.add(id);
+        split.add(
+          RouteEdge(
+            id,
+            a.$2,
+            b.$2,
+            edge.name,
+            edge.bidirectional,
+            List.unmodifiable(points),
+            length,
+          ),
+        );
+      }
+    }
+    return RouteNetwork._(
+      expanded,
+      split,
+      synthetic,
+      profile,
+    ).shortestPath(fromId, toId);
+  }
+
+  _Snap _snap(RoutePoint query) {
+    _Snap? best;
+    for (final edge in edges) {
+      var along = 0.0;
+      for (var i = 1; i < edge.points.length; i++) {
+        final a = edge.points[i - 1], b = edge.points[i];
+        final cosine = math
+            .cos(query.latitude * math.pi / 180)
+            .abs()
+            .clamp(.000001, 1);
+        final dx = (b.longitude - a.longitude) * cosine,
+            dy = b.latitude - a.latitude;
+        final denominator = dx * dx + dy * dy;
+        final fraction = denominator == 0
+            ? 0.0
+            : (((query.longitude - a.longitude) * cosine * dx +
+                          (query.latitude - a.latitude) * dy) /
+                      denominator)
+                  .clamp(0.0, 1.0);
+        final point = RoutePoint(
+          a.latitude + (b.latitude - a.latitude) * fraction,
+          a.longitude + (b.longitude - a.longitude) * fraction,
+        );
+        final distance = query.metersTo(point), segment = a.metersTo(b);
+        if (best == null || distance < best.distance) {
+          best = _Snap(edge, point, along + fraction * segment, distance);
+        }
+        along += segment;
+      }
+    }
+    if (best == null || best.distance > 100) {
+      throw const FormatException(
+        'Точка далі ніж 100 м від збережених шляхів. Обери точку на дорозі або підготуй сусідню область.',
+      );
+    }
+    return best;
+  }
 
   OfflineRoute shortestPath(String from, String to) {
     if (!nodes.containsKey(from) || !nodes.containsKey(to) || from == to) {
@@ -292,9 +424,33 @@ class RouteNetwork {
   }
 }
 
-OfflineRoute calculateOfflineRoute(Map<String, dynamic> request) =>
-    RouteNetwork.parse(request['network'])
-        .shortestPath(request['from'] as String, request['to'] as String);
+OfflineRoute calculateOfflineRoute(Map<String, dynamic> request) {
+  final network = RouteNetwork.parse(request['network']);
+  return request.containsKey('fromCoordinate')
+      ? network.betweenCoordinates(
+          RoutePoint.parse(request['fromCoordinate']),
+          RoutePoint.parse(request['toCoordinate']),
+        )
+      : network.shortestPath(
+          request['from'] as String,
+          request['to'] as String,
+        );
+}
+
+double _length(List<RoutePoint> points) {
+  var value = 0.0;
+  for (var i = 1; i < points.length; i++) {
+    value += points[i - 1].metersTo(points[i]);
+  }
+  return value;
+}
+
+class _Snap {
+  const _Snap(this.edge, this.point, this.along, this.distance);
+  final RouteEdge edge;
+  final RoutePoint point;
+  final double along, distance;
+}
 
 class _Entry {
   const _Entry(this.id, this.meters);

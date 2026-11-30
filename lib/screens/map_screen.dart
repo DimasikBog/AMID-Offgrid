@@ -17,6 +17,7 @@ import '../services/map_lookup.dart';
 import '../widgets/street_style.dart';
 import '../widgets/street_credits.dart';
 import '../widgets/street_layers_sheet.dart';
+import '../widgets/route_guide_panel.dart';
 import '../services/services.dart';
 import '../widgets/common.dart';
 import '../widgets/offline_tiles_native.dart'
@@ -25,11 +26,18 @@ import 'route_planner.dart';
 import 'catalog_screen.dart';
 import 'place_search_screen.dart';
 import 'road_directions_screen.dart';
+import 'walking_download_screen.dart';
 
 class MapScreen extends StatefulWidget {
-  const MapScreen({super.key, required this.services, required this.navigate});
+  const MapScreen({
+    super.key,
+    required this.services,
+    required this.navigate,
+    this.active = true,
+  });
   final Services services;
   final void Function(int) navigate;
+  final bool active;
   @override
   State<MapScreen> createState() => _MapScreenState();
 }
@@ -89,6 +97,14 @@ class _MapScreenState extends State<MapScreen> {
   void didUpdateWidget(covariant MapScreen old) {
     super.didUpdateWidget(old);
     if (_route != null && !_routeAvailable(_route!)) _route = null;
+    if (_roadRoute?.offline == true &&
+        !widget.services.store.packs.any(
+          (p) =>
+              p['id'] == _roadRoute!.packId &&
+              identical(p['routing'], _roadRoute!.network),
+        )) {
+      _roadRoute = null;
+    }
     if (_selected != widget.services.store.selectedMap) {
       _selected = widget.services.store.selectedMap;
       if (_map != null) {
@@ -341,41 +357,81 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   Future<void> _chooseRoute() async {
-    final online = await showModalBottomSheet<bool>(
+    final choice = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
       builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.route),
-              title: const Text('По дорогах онлайн'),
-              subtitle: const Text(
-                'Пішки, велосипед або авто · збереження результату',
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                leading: const Icon(Icons.route),
+                title: const Text('По дорогах онлайн'),
+                subtitle: const Text(
+                  'Пішки, велосипед або авто · збереження результату',
+                ),
+                onTap: () => Navigator.pop(context, 'online'),
               ),
-              onTap: () => Navigator.pop(context, true),
-            ),
-            ListTile(
-              leading: const Icon(Icons.offline_pin_outlined),
-              title: const Text('Офлайн з мережі маршруту'),
-              subtitle: const Text('Для імпортованих мереж AMID'),
-              onTap: () => Navigator.pop(context, false),
-            ),
-          ],
+              ListTile(
+                leading: const Icon(Icons.hiking),
+                title: const Text('Офлайн пішки'),
+                subtitle: const Text(
+                  'Новий розрахунок за збереженими дорогами й стежками',
+                ),
+                onTap: () => Navigator.pop(context, 'walking'),
+              ),
+              ListTile(
+                leading: const Icon(Icons.download_for_offline_outlined),
+                title: const Text('Підготувати шляхи області'),
+                subtitle: const Text(
+                  'Наблизь потрібний район перед підготовкою',
+                ),
+                onTap: () => Navigator.pop(context, 'prepare'),
+              ),
+              ListTile(
+                leading: const Icon(Icons.offline_pin_outlined),
+                title: const Text('Офлайн з мережі маршруту'),
+                subtitle: const Text('Для імпортованих мереж AMID'),
+                onTap: () => Navigator.pop(context, 'network'),
+              ),
+            ],
+          ),
         ),
       ),
     );
-    if (!mounted || online == null) return;
-    if (!online) {
+    if (!mounted || choice == null) return;
+    if (choice == 'network') {
       await _planRoute();
       return;
+    }
+    if (choice == 'prepare') {
+      if (!_ready) return;
+      final visible = _controller.camera.visibleBounds;
+      double wrap(double v) => (v + 180) % 360 - 180;
+      final bounds = StreetBounds(
+        visible.east - visible.west >= 360 ? -180 : wrap(visible.west),
+        visible.south.clamp(-85.05112878, 85.05112878),
+        visible.east - visible.west >= 360 ? 180 : wrap(visible.east),
+        visible.north.clamp(-85.05112878, 85.05112878),
+      );
+      final saved = await Navigator.push<bool>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => WalkingDownloadScreen(
+            store: widget.services.store,
+            bounds: bounds,
+          ),
+        ),
+      );
+      if (!mounted || saved != true) return;
     }
     final route = await Navigator.push<RoadDirections>(
       context,
       MaterialPageRoute(
         builder: (_) => RoadDirectionsScreen(
           store: widget.services.store,
+          offline: choice == 'walking' || choice == 'prepare',
           initialFrom: _position == null
               ? null
               : MapPlace(
@@ -420,7 +476,7 @@ class _MapScreenState extends State<MapScreen> {
           overflow: TextOverflow.ellipsis,
         ),
         Text(
-          '${routeDistance(route.meters)} · близько ${(route.seconds / 60).ceil()} хв · FOSSGIS / OSM',
+          '${routeDistance(route.meters)} · близько ${(route.seconds / 60).ceil()} хв · ${route.offline ? 'офлайн пішки' : 'FOSSGIS / OSM'}',
         ),
         Wrap(
           spacing: 8,
@@ -456,7 +512,29 @@ class _MapScreenState extends State<MapScreen> {
           'Для офлайн-перегляду вулиць уздовж маршруту збережи відповідну область карти.',
           style: TextStyle(fontSize: 12),
         ),
-        const StreetCredits(routing: true),
+        StreetCredits(routing: !route.offline),
+        if (route.mode == 'foot' &&
+            route.meters > 1 &&
+            route.points.any((p) => p.metersTo(route.points.first) > 1))
+          RouteGuidePanel(
+            key: ValueKey(route),
+            route: route,
+            active:
+                widget.active && (ModalRoute.of(context)?.isCurrent ?? true),
+            onFix: (fix) {
+              if (!mounted || !widget.active) return;
+              setState(() {
+                _position = LatLng(fix.point.latitude, fix.point.longitude);
+                _accuracy = fix.accuracy;
+              });
+              if (_ready) {
+                _controller.move(
+                  _position!,
+                  _controller.camera.zoom.clamp(14, 18),
+                );
+              }
+            },
+          ),
       ],
     ),
   );
@@ -473,7 +551,9 @@ class _MapScreenState extends State<MapScreen> {
         'version': 1,
         'id': 'route-${const Uuid().v4()}',
         'title': title,
-        'license': 'OpenStreetMap ODbL · FOSSGIS routing',
+        'license': route.offline
+            ? 'OpenStreetMap ODbL 1.0'
+            : 'OpenStreetMap ODbL · FOSSGIS routing',
         'map': route.geoJson,
         'articles': [
           {
@@ -481,8 +561,8 @@ class _MapScreenState extends State<MapScreen> {
             'title': title,
             'category': 'Маршрути',
             'body':
-                '${routeDistance(route.meters)}. Орієнтовно ${(route.seconds / 60).ceil()} хв.\nЗбережений розрахунок FOSSGIS / OpenStreetMap. Без автоматичного перерахунку та даних про поточні перекриття.',
-            'source': 'https://routing.openstreetmap.de/',
+                '${routeDistance(route.meters)}. Орієнтовно ${(route.seconds / 60).ceil()} хв.\n${route.offline ? 'Розраховано на пристрої · ${route.source}.' : 'Збережений розрахунок FOSSGIS / OpenStreetMap.'} Без автоматичного перерахунку та даних про поточні перекриття.',
+            'source': route.sourceUrl,
           },
         ],
       });

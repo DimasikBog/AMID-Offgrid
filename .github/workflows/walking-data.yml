@@ -1,0 +1,40 @@
+name: Walking network public-data acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths: ['lib/models/walking_network.dart', 'lib/services/walking_download.dart', 'test/walking_live_test.dart', '.github/workflows/walking-data.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: walking-data-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+env:
+  CI: true
+  FLUTTER_SUPPRESS_ANALYTICS: true
+jobs:
+  public-data:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version: '3.47.6'
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Fetch bounded public OSM data and calculate locally
+        env:
+          AMID_LIVE_WALKING: '1'
+          AMID_WALKING_EVIDENCE: build/walking-evidence
+        run: flutter test --no-pub test/walking_live_test.dart --reporter expanded
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        if: always()
+        with:
+          name: walking-public-data-evidence
+          path: build/walking-evidence/
+          if-no-files-found: ignore
+          retention-days: 7
