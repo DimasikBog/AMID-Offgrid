@@ -76,12 +76,15 @@ class WalkingDownload {
           await response.stream.listen((_) {}).cancel();
         }
         check();
-        if (response.statusCode != 200 ||
-            (response.contentLength ?? 0) > maxWalkingResponse) {
+        if (response.statusCode != 200) {
           await response.stream.listen((_) {}).cancel();
           throw StateError(
-            'Джерело шляхів недоступне або область завелика. Спробуй пізніше чи наблизь карту.',
+            'Джерело шляхів відповіло HTTP ${response.statusCode}. Спробуй пізніше або обери інше джерело.',
           );
+        }
+        if ((response.contentLength ?? 0) > maxWalkingResponse) {
+          await response.stream.listen((_) {}).cancel();
+          throw const FormatException('Область завелика. Наблизь карту.');
         }
         final bytes = BytesBuilder(copy: false);
         await for (final chunk in reader.read(response.stream, check)) {
@@ -96,6 +99,7 @@ class WalkingDownload {
           'text': utf8.decode(bytes.takeBytes()),
           'id': 'walking-${const Uuid().v4()}',
           'title': name,
+          'endpoint': endpoint,
           'bounds': bounds.json,
         });
         check();

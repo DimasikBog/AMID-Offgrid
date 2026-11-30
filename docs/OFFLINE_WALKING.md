@@ -9,6 +9,9 @@
 2. Маршрут → **Підготувати шляхи області** → назва й сервер → **Підготувати**.
    Під час цієї дії межі області передаються обраному Overpass API. Автоматичних
    перемикань між операторами немає; після помилки можна обрати інший сервер.
+   Окрім FOSSGIS і Private.coffee, є **dresel.systems · Європа** — окремий
+   регіональний набір Geofabrik, не вся планета. Обраний endpoint зберігається
+   у матеріалі про джерело пакета. У разі HTTP-відмови видно код відповіді.
 3. Маршрут → **Офлайн пішки** → мережа → старт і фініш. Працюють власні точки,
    назви збережених вулиць та координати `широта, довгота`. Будинковий адресний
    індекс не додається. Онлайн-пошук залишається окремою явною дією.
@@ -107,5 +110,7 @@ GPS зупиняється при приховуванні/згортанні, �
 
 Технічні джерела: [Overpass QL](https://wiki.openstreetmap.org/wiki/Overpass_API/Overpass_QL),
 [публічні сервери](https://wiki.openstreetmap.org/wiki/Overpass_API#Public_Overpass_API_instances),
+[покриття й правила dresel.systems](https://ovp.dresel.systems/en/faq.html),
+[політика приватності](https://ovp.dresel.systems/en/impressum.html),
 [foot](https://wiki.openstreetmap.org/wiki/Key:foot),
 [oneway:foot](https://wiki.openstreetmap.org/wiki/Key:oneway:foot).

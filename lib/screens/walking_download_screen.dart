@@ -133,6 +133,12 @@ class _WalkingDownloadScreenState extends State<WalkingDownloadScreen>
                     ? null
                     : (value) => setState(() => _endpoint = value!),
               ),
+              if (_endpoint == walkingEuropeEndpoint) ...[
+                const SizedBox(height: 12),
+                const Text(
+                  'Це джерело охоплює Європу за регіональним набором Geofabrik. Поза покриттям даних може не бути. Оператор зберігає IP і запити з межами області до 14 днів. Використовуй його лише для попередньої підготовки; під час офлайн-маршруту сервер не потрібний.',
+                ),
+              ],
               const SizedBox(height: 12),
               Text(
                 'Область: ${widget.bounds.south.toStringAsFixed(4)}, ${widget.bounds.west.toStringAsFixed(4)} — ${widget.bounds.north.toStringAsFixed(4)}, ${widget.bounds.east.toStringAsFixed(4)}',

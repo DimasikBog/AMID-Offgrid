@@ -376,6 +376,48 @@ void main() {
     },
   );
   test(
+    'regional source is preserved and an HTTP error never switches operator',
+    () async {
+      var requests = 0;
+      final download = WalkingDownload(
+        clientFactory: () => MockClient((request) async {
+          requests++;
+          expect(request.url.toString(), walkingEuropeEndpoint);
+          return requests == 1
+              ? http.Response('temporarily unavailable', 503)
+              : http.Response(
+                  jsonEncode(osm()),
+                  200,
+                  headers: {'content-type': 'application/json; charset=utf-8'},
+                );
+        }),
+      );
+      try {
+        final bounds = StreetBounds(15, 50, 15.001, 50.001);
+        await expectLater(
+          download.download(bounds, 'Район', endpoint: walkingEuropeEndpoint),
+          throwsA(
+            isA<StateError>().having(
+              (e) => e.message,
+              'HTTP status',
+              contains('HTTP 503'),
+            ),
+          ),
+        );
+        expect(requests, 1);
+        final pack = await download.download(
+          bounds,
+          'Район',
+          endpoint: walkingEuropeEndpoint,
+        );
+        expect(pack['articles'].single['source'], walkingEuropeEndpoint);
+        expect(requests, 2);
+      } finally {
+        download.dispose();
+      }
+    },
+  );
+  test(
     'explicit download is bounded and emits a canonical offline pack',
     () async {
       var requests = 0;

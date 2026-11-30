@@ -3,9 +3,11 @@ import 'route_network.dart';
 import 'street_map.dart';
 
 const walkingEndpoint = 'https://overpass-api.de/api/interpreter';
+const walkingEuropeEndpoint = 'https://ovp.dresel.systems/api/interpreter';
 const walkingEndpoints = {
   'FOSSGIS': walkingEndpoint,
   'Private.coffee': 'https://overpass.private.coffee/api/interpreter',
+  'dresel.systems · Європа': walkingEuropeEndpoint,
 };
 const walkingLicense =
     '© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright';
@@ -45,6 +47,7 @@ Json decodeWalkingPack(Json input) {
     decodeObject(text),
     input['id'] as String,
     input['title'] as String,
+    endpoint: input['endpoint'] as String?,
     bounds: input['bounds'] == null
         ? null
         : StreetBounds(
@@ -56,7 +59,16 @@ Json decodeWalkingPack(Json input) {
   );
 }
 
-Json walkingPack(Json data, String id, String title, {StreetBounds? bounds}) {
+Json walkingPack(
+  Json data,
+  String id,
+  String title, {
+  StreetBounds? bounds,
+  String? endpoint,
+}) {
+  if (endpoint != null && !walkingEndpoints.values.contains(endpoint)) {
+    throw const FormatException('Невідоме джерело шляхів.');
+  }
   final elements = data['elements'];
   if (data.containsKey('remark') ||
       elements is! List ||
@@ -179,7 +191,7 @@ Json walkingPack(Json data, String id, String title, {StreetBounds? bounds}) {
         'id': 'walking-source',
         'title': 'Про пішохідну мережу · $title',
         'category': 'Карти',
-        'source': 'https://www.openstreetmap.org/copyright',
+        'source': endpoint ?? 'https://www.openstreetmap.org/copyright',
         'body':
             '$walkingLicense\nЗнімок OSM: ${data['osm3s'] is Map && data['osm3s']['timestamp_osm_base'] is String ? boundedText(data['osm3s']['timestamp_osm_base'] as String, 100) : 'дату не надано'}.\nПішохідні дороги й стежки; умовні, приватні та непідтримувані проходи пропущені. Нові розрахунки виконуються на пристрої. Стан доріг і місцеві правила потребують перевірки на місці.',
       },
