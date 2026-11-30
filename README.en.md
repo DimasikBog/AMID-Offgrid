@@ -1,6 +1,6 @@
 # AMID Offgrid
 
-**0.13.0+22 candidate:** bounded OSM walking-network preparation, on-device pedestrian route calculation, local street-name search and foreground GPS guidance. Driving/cycling remain online; map images are prepared separately. No automatic rerouting. See [acceptance and limits](docs/OFFLINE_WALKING.md). New candidate results must be verified independently of earlier releases.
+**0.13.0+22 beta:** bounded OSM walking-network preparation, on-device pedestrian route calculation, local street-name search and foreground GPS guidance. Driving/cycling remain online; map images are prepared separately. No automatic rerouting. See [acceptance and limits](docs/OFFLINE_WALKING.md) and [verified results](docs/VALIDATION_0_13.md).
 
 [Українська](README.md) · English
 
@@ -9,7 +9,7 @@ The app UI is currently Ukrainian. Android, iOS, desktop and web share Flutter
 code; Wear OS and watchOS have separate limited companion apps.
 
 [Open the web app](https://dimasikbog.github.io/AMID-Offgrid/) ·
-[Download 0.10.2-beta.19](https://github.com/DimasikBog/AMID-Offgrid/releases/tag/v0.10.2-beta.19) ·
+[Download 0.13.0-beta.22](https://github.com/DimasikBog/AMID-Offgrid/releases/tag/v0.13.0-beta.22) ·
 [Source code](https://github.com/DimasikBog/AMID-Offgrid)
 
 ## What works
@@ -17,6 +17,7 @@ code; Wear OS and watchOS have separate limited companion apps.
 - Ten built-in offline games and a local audio player with Commons music search.
 - Eighteen offline themes, light/dark previews and four style collections.
 - Offline library, notes, search, favorites and portable backups.
+- Offline pedestrian routing from prepared areas or imported OSM JSON.
 - Street maps, saved regional areas, personal points and map styles.
 - Native GGUF model selection and local inference; web uses material search.
 - Optional accounts with TOTP and encrypted offline personalization.
@@ -56,10 +57,11 @@ Application source is licensed under [MIT](LICENSE). Maps, model weights,
 fonts and imported content retain their own licenses and attribution;
 see [third-party notices](THIRD_PARTY_NOTICES.md).
 
-The 0.10.2 candidate passed 205 Flutter tests, platform builds and four
-emulator/simulator scenarios. Physical devices, store submission, production signing
-and actual emergency delivery have not been validated.
-[Evidence and exact source revisions](docs/VALIDATION_0_10_2.md).
+The 0.13.0 beta passed 318 Flutter tests, all eight platform builds, four native
+emulator/simulator scenarios, browser checks and a separate live OSM test.
+Physical GPS/battery testing, Safari/PWA device acceptance, store submission,
+production signing and actual emergency delivery remain open.
+[Evidence and exact source revisions](docs/VALIDATION_0_13.md).
 
 ## Contribute
 
