@@ -1,0 +1,676 @@
+{
+  "version": "0.6",
+  "generator": "openstreetmap-cgimap 2.1.1 (3470559 spike-08.openstreetmap.org)",
+  "copyright": "OpenStreetMap and contributors",
+  "license": "http://opendatacommons.org/licenses/odbl/1-0/",
+  "fixture_source": "https://api.openstreetmap.org/api/0.6/map.json?bbox=15.200,50.028,15.2006,50.0284",
+  "fixture_retrieved_date": "2026-11-30",
+  "elements": [
+    {
+      "type": "node",
+      "id": 296518742,
+      "lat": 50.0281518,
+      "lon": 15.2003527,
+      "tags": {
+        "addr:conscriptionnumber": "91",
+        "addr:housenumber": "91",
+        "addr:place": "Kolín I",
+        "addr:postcode": "28002",
+        "addr:street": "Karlovo náměstí",
+        "ref:ruian:addr": "21154996"
+      }
+    },
+    {
+      "type": "node",
+      "id": 296545751,
+      "lat": 50.028315,
+      "lon": 15.2003645,
+      "tags": {
+        "addr:conscriptionnumber": "90",
+        "addr:housenumber": "90",
+        "addr:place": "Kolín I",
+        "addr:postcode": "28002",
+        "addr:street": "Karlovo náměstí",
+        "ref:ruian:addr": "21154988"
+      }
+    },
+    {
+      "type": "node",
+      "id": 313404119,
+      "lat": 50.0279765,
+      "lon": 15.2005414
+    },
+    {
+      "type": "node",
+      "id": 313445443,
+      "lat": 50.0282159,
+      "lon": 15.1993724
+    },
+    {
+      "type": "node",
+      "id": 682226863,
+      "lat": 50.0282821,
+      "lon": 15.2001754
+    },
+    {
+      "type": "node",
+      "id": 682226890,
+      "lat": 50.0281941,
+      "lon": 15.2005312
+    },
+    {
+      "type": "node",
+      "id": 682226911,
+      "lat": 50.0284293,
+      "lon": 15.199872
+    },
+    {
+      "type": "node",
+      "id": 682226932,
+      "lat": 50.0283452,
+      "lon": 15.2002038
+    },
+    {
+      "type": "node",
+      "id": 1347152686,
+      "lat": 50.0280287,
+      "lon": 15.2002671
+    },
+    {
+      "type": "node",
+      "id": 1835906745,
+      "lat": 50.0282989,
+      "lon": 15.2005547,
+      "tags": {
+        "addr:housenumber": "90",
+        "addr:postcode": "28002",
+        "addr:street": "Karlovo náměstí",
+        "brand": "Koh-i-Noor",
+        "brand:wikidata": "Q698032",
+        "email": "kht@koh-i-noor.cz",
+        "name": "Koh-i-Noor",
+        "official_name": "Koh-i-Noor Hardtmuth",
+        "opening_hours": "Mo-Fr 08:30-17:00; Sa 08:30-11:30",
+        "phone": "+420731422402",
+        "shop": "stationery",
+        "website": "https://www.koh-i-noor.cz/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2111428317,
+      "lat": 50.0283485,
+      "lon": 15.1999065
+    },
+    {
+      "type": "node",
+      "id": 2111428431,
+      "lat": 50.0281314,
+      "lon": 15.1997743
+    },
+    {
+      "type": "node",
+      "id": 2111428475,
+      "lat": 50.0281635,
+      "lon": 15.2006555
+    },
+    {
+      "type": "node",
+      "id": 2715735580,
+      "lat": 50.0280375,
+      "lon": 15.2004408
+    },
+    {
+      "type": "node",
+      "id": 2715735679,
+      "lat": 50.0281131,
+      "lon": 15.2001239
+    },
+    {
+      "type": "node",
+      "id": 2715735723,
+      "lat": 50.0281306,
+      "lon": 15.199964
+    },
+    {
+      "type": "node",
+      "id": 2715735761,
+      "lat": 50.0281635,
+      "lon": 15.1998348
+    },
+    {
+      "type": "node",
+      "id": 2715735765,
+      "lat": 50.0281651,
+      "lon": 15.2002185
+    },
+    {
+      "type": "node",
+      "id": 2715735829,
+      "lat": 50.0281833,
+      "lon": 15.200525
+    },
+    {
+      "type": "node",
+      "id": 2715735831,
+      "lat": 50.0281786,
+      "lon": 15.2001618
+    },
+    {
+      "type": "node",
+      "id": 2715736170,
+      "lat": 50.0282453,
+      "lon": 15.2002648
+    },
+    {
+      "type": "node",
+      "id": 2715736255,
+      "lat": 50.0282685,
+      "lon": 15.2001676
+    },
+    {
+      "type": "node",
+      "id": 2715736460,
+      "lat": 50.0283032,
+      "lon": 15.2000707
+    },
+    {
+      "type": "node",
+      "id": 2715736466,
+      "lat": 50.0283038,
+      "lon": 15.200188
+    },
+    {
+      "type": "node",
+      "id": 2715736477,
+      "lat": 50.0283054,
+      "lon": 15.2001809
+    },
+    {
+      "type": "node",
+      "id": 2715736526,
+      "lat": 50.0283347,
+      "lon": 15.2006124
+    },
+    {
+      "type": "node",
+      "id": 2715736540,
+      "lat": 50.0283361,
+      "lon": 15.1999414
+    },
+    {
+      "type": "node",
+      "id": 2715736807,
+      "lat": 50.0283977,
+      "lon": 15.200348
+    },
+    {
+      "type": "node",
+      "id": 2715736864,
+      "lat": 50.0284831,
+      "lon": 15.1999897
+    },
+    {
+      "type": "node",
+      "id": 2715737201,
+      "lat": 50.0284787,
+      "lon": 15.2006955
+    },
+    {
+      "type": "node",
+      "id": 2715737208,
+      "lat": 50.028481,
+      "lon": 15.2004326
+    },
+    {
+      "type": "node",
+      "id": 2715737221,
+      "lat": 50.0284886,
+      "lon": 15.2004005
+    },
+    {
+      "type": "node",
+      "id": 2715737291,
+      "lat": 50.0285341,
+      "lon": 15.2004632
+    },
+    {
+      "type": "node",
+      "id": 3240188143,
+      "lat": 50.0283005,
+      "lon": 15.200081
+    },
+    {
+      "type": "node",
+      "id": 3240188154,
+      "lat": 50.02834,
+      "lon": 15.2001054
+    },
+    {
+      "type": "node",
+      "id": 3240188157,
+      "lat": 50.0283455,
+      "lon": 15.1999047
+    },
+    {
+      "type": "node",
+      "id": 3240188262,
+      "lat": 50.028385,
+      "lon": 15.1999291
+    },
+    {
+      "type": "node",
+      "id": 3263143954,
+      "lat": 50.0283047,
+      "lon": 15.2000836
+    },
+    {
+      "type": "node",
+      "id": 4159241406,
+      "lat": 50.0286231,
+      "lon": 15.2008102
+    },
+    {
+      "type": "node",
+      "id": 4959091400,
+      "lat": 50.0281861,
+      "lon": 15.2005639
+    },
+    {
+      "type": "node",
+      "id": 4959091402,
+      "lat": 50.0279292,
+      "lon": 15.2004
+    },
+    {
+      "type": "node",
+      "id": 4959091403,
+      "lat": 50.0279944,
+      "lon": 15.200451,
+      "tags": {
+        "crossing:markings": "yes",
+        "crossing:signals": "no",
+        "highway": "crossing"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4959092989,
+      "lat": 50.0281958,
+      "lon": 15.1994688,
+      "tags": {
+        "crossing:markings": "yes",
+        "crossing:signals": "no",
+        "highway": "crossing"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4959092990,
+      "lat": 50.0282287,
+      "lon": 15.1994873
+    },
+    {
+      "type": "node",
+      "id": 4959093140,
+      "lat": 50.0279683,
+      "lon": 15.2004306
+    },
+    {
+      "type": "node",
+      "id": 4959094361,
+      "lat": 50.0280266,
+      "lon": 15.2004673
+    },
+    {
+      "type": "node",
+      "id": 4959094362,
+      "lat": 50.028035,
+      "lon": 15.2003917
+    },
+    {
+      "type": "node",
+      "id": 4959094363,
+      "lat": 50.028157,
+      "lon": 15.1997897
+    },
+    {
+      "type": "node",
+      "id": 5466283296,
+      "lat": 50.0284067,
+      "lon": 15.1999456
+    },
+    {
+      "type": "node",
+      "id": 9803629142,
+      "lat": 50.0281074,
+      "lon": 15.2004399,
+      "tags": {
+        "addr:housenumber": "91",
+        "addr:postcode": "28002",
+        "addr:street": "Karlovo náměstí",
+        "amenity": "restaurant",
+        "cuisine": "italian;italian_pizza;kebab",
+        "internet_access": "wlan",
+        "name": "Pizza Bella",
+        "opening_hours": "Mo-Su 10:00-22:00",
+        "phone": "+420601521020",
+        "website": "https://www.pizzabella.cz/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12741955030,
+      "lat": 50.0282484,
+      "lon": 15.2005783,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stolperstein",
+        "name": "OSKAR ARNSTEIN",
+        "person:date_of_birth": "1896",
+        "person:date_of_death": "1941"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12741955031,
+      "lat": 50.0282559,
+      "lon": 15.2005797,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stolperstein",
+        "name": "PAVEL ARSTEIN",
+        "person:date_of_birth": "1937",
+        "person:date_of_death": "1941"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12741955032,
+      "lat": 50.0282534,
+      "lon": 15.2005841,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stolperstein",
+        "name": "ANNA ARNSTEINOVÁ",
+        "person:date_of_birth": "1908",
+        "person:date_of_death": "1941"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12776383373,
+      "lat": 50.0281026,
+      "lon": 15.2005072,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "stolperstein",
+        "name": "OTTO KODÍČEK",
+        "person:date_of_birth": "1888",
+        "person:date_of_death": "1942"
+      }
+    },
+    {
+      "type": "way",
+      "id": 28534499,
+      "nodes": [
+        313445443,
+        4959092989,
+        2111428431,
+        1347152686,
+        4959091403,
+        313404119
+      ],
+      "tags": {
+        "bicycle": "yes",
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:left:oneway": "-1",
+        "cycleway:right": "no",
+        "highway": "residential",
+        "lane_markings": "no",
+        "name": "Pražská",
+        "name:etymology:wikidata": "Q1085",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "sidewalk:both": "separate",
+        "smoothness": "intermediate",
+        "source:name": "nameit/uir-adr",
+        "surface": "sett"
+      }
+    },
+    {
+      "type": "way",
+      "id": 54104683,
+      "nodes": [
+        2715736807,
+        2715736526,
+        682226890,
+        2715735829,
+        2715736170,
+        2715736255,
+        682226863,
+        2715736466,
+        2715736477,
+        682226932,
+        5466283296,
+        2715736864,
+        2715736807
+      ],
+      "tags": {
+        "building": "house",
+        "building:flats": "2",
+        "building:levels": "1",
+        "building:ruian:type": "7",
+        "ref:ruian:building": "20913397",
+        "source": "cuzk:ruian"
+      }
+    },
+    {
+      "type": "way",
+      "id": 54104685,
+      "nodes": [
+        2715735761,
+        2715736540,
+        2715736460,
+        2715735723,
+        2715735761
+      ],
+      "tags": {
+        "building": "yes",
+        "building:ruian:type": "20",
+        "ref:ruian:building": "27367754",
+        "source": "cuzk:ruian",
+        "start_date": "2009-09-14"
+      }
+    },
+    {
+      "type": "way",
+      "id": 54104694,
+      "nodes": [
+        2715735580,
+        2715735679,
+        2715735831,
+        2715735765,
+        2715736170,
+        2715735829,
+        2715735580
+      ],
+      "tags": {
+        "building": "house",
+        "building:flats": "6",
+        "building:levels": "3",
+        "building:ruian:type": "7",
+        "ref:ruian:building": "20913401",
+        "source": "cuzk:ruian"
+      }
+    },
+    {
+      "type": "way",
+      "id": 54104696,
+      "nodes": [
+        2715737291,
+        2715737201,
+        2715736526,
+        2715736807,
+        2715737221,
+        2715737208,
+        2715737291
+      ],
+      "tags": {
+        "building": "house",
+        "building:flats": "1",
+        "building:levels": "1",
+        "building:ruian:type": "7",
+        "ref:ruian:building": "20913389",
+        "source": "cuzk:ruian"
+      }
+    },
+    {
+      "type": "way",
+      "id": 201194193,
+      "nodes": [
+        682226863,
+        682226890
+      ],
+      "tags": {
+        "highway": "footway",
+        "tunnel": "building_passage"
+      }
+    },
+    {
+      "type": "way",
+      "id": 201194194,
+      "nodes": [
+        682226890,
+        4959091400
+      ],
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "paving_stones"
+      }
+    },
+    {
+      "type": "way",
+      "id": 203649952,
+      "nodes": [
+        682226911,
+        5466283296,
+        682226932
+      ],
+      "tags": {
+        "barrier": "wall"
+      }
+    },
+    {
+      "type": "way",
+      "id": 317723319,
+      "nodes": [
+        3240188262,
+        3240188154,
+        3263143954,
+        3240188143,
+        2715736460,
+        2715736540,
+        3240188157,
+        2111428317,
+        3240188262
+      ],
+      "tags": {
+        "building": "commercial",
+        "building:ruian:type": "10",
+        "ref:ruian:building": "48374121",
+        "source": "cuzk:ruian"
+      }
+    },
+    {
+      "type": "way",
+      "id": 319843906,
+      "nodes": [
+        3263143954,
+        682226863
+      ],
+      "tags": {
+        "highway": "footway"
+      }
+    },
+    {
+      "type": "way",
+      "id": 319843907,
+      "nodes": [
+        2111428317,
+        3263143954
+      ],
+      "tags": {
+        "highway": "footway",
+        "tunnel": "building_passage"
+      }
+    },
+    {
+      "type": "way",
+      "id": 506131678,
+      "nodes": [
+        4959091400,
+        4159241406
+      ],
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "paving_stones"
+      }
+    },
+    {
+      "type": "way",
+      "id": 506131679,
+      "nodes": [
+        4959091400,
+        2111428475
+      ],
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "paving_stones"
+      }
+    },
+    {
+      "type": "way",
+      "id": 506131685,
+      "nodes": [
+        4959094361,
+        4959091403,
+        4959093140,
+        4959091402
+      ],
+      "tags": {
+        "highway": "footway"
+      }
+    },
+    {
+      "type": "way",
+      "id": 506131860,
+      "nodes": [
+        4959091400,
+        4959094361
+      ],
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "paving_stones"
+      }
+    },
+    {
+      "type": "way",
+      "id": 506131861,
+      "nodes": [
+        4959094361,
+        4959094362,
+        4959094363,
+        4959092990
+      ],
+      "tags": {
+        "highway": "footway"
+      }
+    }
+  ]
+}

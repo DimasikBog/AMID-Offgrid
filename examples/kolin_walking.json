@@ -1,0 +1,322 @@
+{
+  "format": "AMID_OFFGRID_PACK",
+  "version": 1,
+  "id": "kolin-walking-example-20261130",
+  "title": "Kolín · Pražská (приклад OSM)",
+  "license": "© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright",
+  "routing": {
+    "format": "AMID_ROUTE_NETWORK",
+    "version": 1,
+    "synthetic": false,
+    "profile": "foot",
+    "nodes": [
+      {
+        "id": "osm-313445443",
+        "name": "Pražská · 313445443",
+        "coordinate": [
+          15.1993724,
+          50.0282159
+        ]
+      },
+      {
+        "id": "osm-4959092989",
+        "name": "Pražská · 4959092989",
+        "coordinate": [
+          15.1994688,
+          50.0281958
+        ]
+      },
+      {
+        "id": "osm-2111428431",
+        "name": "Pražská · 2111428431",
+        "coordinate": [
+          15.1997743,
+          50.0281314
+        ]
+      },
+      {
+        "id": "osm-1347152686",
+        "name": "Pražská · 1347152686",
+        "coordinate": [
+          15.2002671,
+          50.0280287
+        ]
+      },
+      {
+        "id": "osm-4959091403",
+        "name": "Pražská · 4959091403",
+        "coordinate": [
+          15.200451,
+          50.0279944
+        ]
+      },
+      {
+        "id": "osm-313404119",
+        "name": "Pražská · 313404119",
+        "coordinate": [
+          15.2005414,
+          50.0279765
+        ]
+      },
+      {
+        "id": "osm-682226863",
+        "name": "Пішохідний шлях · 682226863",
+        "coordinate": [
+          15.2001754,
+          50.0282821
+        ]
+      },
+      {
+        "id": "osm-682226890",
+        "name": "Пішохідний шлях · 682226890",
+        "coordinate": [
+          15.2005312,
+          50.0281941
+        ]
+      },
+      {
+        "id": "osm-4959091400",
+        "name": "Пішохідний шлях · 4959091400",
+        "coordinate": [
+          15.2005639,
+          50.0281861
+        ]
+      },
+      {
+        "id": "osm-3263143954",
+        "name": "Пішохідний шлях · 3263143954",
+        "coordinate": [
+          15.2000836,
+          50.0283047
+        ]
+      },
+      {
+        "id": "osm-2111428317",
+        "name": "Пішохідний шлях · 2111428317",
+        "coordinate": [
+          15.1999065,
+          50.0283485
+        ]
+      },
+      {
+        "id": "osm-4159241406",
+        "name": "Пішохідний шлях · 4159241406",
+        "coordinate": [
+          15.2008102,
+          50.0286231
+        ]
+      },
+      {
+        "id": "osm-2111428475",
+        "name": "Пішохідний шлях · 2111428475",
+        "coordinate": [
+          15.2006555,
+          50.0281635
+        ]
+      },
+      {
+        "id": "osm-4959094361",
+        "name": "Пішохідний шлях · 4959094361",
+        "coordinate": [
+          15.2004673,
+          50.0280266
+        ]
+      },
+      {
+        "id": "osm-4959093140",
+        "name": "Пішохідний шлях · 4959093140",
+        "coordinate": [
+          15.2004306,
+          50.0279683
+        ]
+      },
+      {
+        "id": "osm-4959091402",
+        "name": "Пішохідний шлях · 4959091402",
+        "coordinate": [
+          15.2004,
+          50.0279292
+        ]
+      },
+      {
+        "id": "osm-4959094362",
+        "name": "Пішохідний шлях · 4959094362",
+        "coordinate": [
+          15.2003917,
+          50.028035
+        ]
+      },
+      {
+        "id": "osm-4959094363",
+        "name": "Пішохідний шлях · 4959094363",
+        "coordinate": [
+          15.1997897,
+          50.028157
+        ]
+      },
+      {
+        "id": "osm-4959092990",
+        "name": "Пішохідний шлях · 4959092990",
+        "coordinate": [
+          15.1994873,
+          50.0282287
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "id": "osm-28534499-1",
+        "from": "osm-313445443",
+        "to": "osm-4959092989",
+        "name": "Pražská",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-28534499-2",
+        "from": "osm-4959092989",
+        "to": "osm-2111428431",
+        "name": "Pražská",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-28534499-3",
+        "from": "osm-2111428431",
+        "to": "osm-1347152686",
+        "name": "Pražská",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-28534499-4",
+        "from": "osm-1347152686",
+        "to": "osm-4959091403",
+        "name": "Pražská",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-28534499-5",
+        "from": "osm-4959091403",
+        "to": "osm-313404119",
+        "name": "Pražská",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-201194193-1",
+        "from": "osm-682226863",
+        "to": "osm-682226890",
+        "name": "Пішохідний шлях",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-201194194-1",
+        "from": "osm-682226890",
+        "to": "osm-4959091400",
+        "name": "Пішохідний шлях",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-319843906-1",
+        "from": "osm-3263143954",
+        "to": "osm-682226863",
+        "name": "Пішохідний шлях",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-319843907-1",
+        "from": "osm-2111428317",
+        "to": "osm-3263143954",
+        "name": "Пішохідний шлях",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-506131678-1",
+        "from": "osm-4959091400",
+        "to": "osm-4159241406",
+        "name": "Пішохідний шлях",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-506131679-1",
+        "from": "osm-4959091400",
+        "to": "osm-2111428475",
+        "name": "Пішохідний шлях",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-506131685-1",
+        "from": "osm-4959094361",
+        "to": "osm-4959091403",
+        "name": "Пішохідний шлях",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-506131685-2",
+        "from": "osm-4959091403",
+        "to": "osm-4959093140",
+        "name": "Пішохідний шлях",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-506131685-3",
+        "from": "osm-4959093140",
+        "to": "osm-4959091402",
+        "name": "Пішохідний шлях",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-506131860-1",
+        "from": "osm-4959091400",
+        "to": "osm-4959094361",
+        "name": "Пішохідний шлях",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-506131861-1",
+        "from": "osm-4959094361",
+        "to": "osm-4959094362",
+        "name": "Пішохідний шлях",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-506131861-2",
+        "from": "osm-4959094362",
+        "to": "osm-4959094363",
+        "name": "Пішохідний шлях",
+        "bidirectional": true,
+        "via": []
+      },
+      {
+        "id": "osm-506131861-3",
+        "from": "osm-4959094363",
+        "to": "osm-4959092990",
+        "name": "Пішохідний шлях",
+        "bidirectional": true,
+        "via": []
+      }
+    ]
+  },
+  "articles": [
+    {
+      "id": "walking-source",
+      "title": "Про пішохідну мережу · Kolín · Pražská (приклад OSM)",
+      "body": "© OpenStreetMap contributors · ODbL 1.0 · https://www.openstreetmap.org/copyright\nЗнімок OSM: дату не надано.\nПішохідні дороги й стежки; умовні, приватні та непідтримувані проходи пропущені. Нові розрахунки виконуються на пристрої. Стан доріг і місцеві правила потребують перевірки на місці.",
+      "category": "Карти",
+      "source": "https://www.openstreetmap.org/copyright"
+    }
+  ]
+}

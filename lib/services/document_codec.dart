@@ -4,6 +4,7 @@ import 'package:path/path.dart' as p;
 import 'package:uuid/uuid.dart';
 
 import '../models/data.dart';
+import '../models/walking_network.dart';
 
 /// Split long documents without losing separators or breaking UTF-16 pairs.
 List<String> splitDocument(String text, {int maximum = 240000}) {
@@ -32,7 +33,15 @@ Json decodeDocument(String name, List<int> bytes) {
   }
   var text = utf8.decode(bytes);
   if (text.startsWith('\ufeff')) text = text.substring(1);
-  if (ext != '.txt' && ext != '.md') return decodeObject(text);
+  if (ext != '.txt' && ext != '.md') {
+    final data = decodeObject(text);
+    if (data['format'] == null &&
+        data['elements'] is List &&
+        bytes.length > maxWalkingResponse) {
+      throw const FormatException('Ліміт імпорту OSM JSON — 8 MiB.');
+    }
+    return data;
+  }
   final title = name.trim().isEmpty ? 'Мій документ' : name.trim();
   final shortTitle = title.substring(0, title.length.clamp(0, 200));
   final parts = splitDocument(text);
@@ -55,16 +64,25 @@ Json decodeDocument(String name, List<int> bytes) {
   };
 }
 
-Json documentPack(Json value, String name) => parsePack(
-  value['type'] == 'FeatureCollection'
-      ? {
-          'format': 'AMID_OFFGRID_PACK',
-          'version': 1,
-          'id': 'map-${const Uuid().v4()}',
-          'title': name.substring(0, name.length.clamp(0, 200)),
-          'license': 'Користувацький GeoJSON.',
-          'articles': [],
-          'map': value,
-        }
-      : value,
-);
+Json documentPack(Json value, String name) {
+  if (value['format'] == null && value['elements'] is List) {
+    return walkingPack(
+      value,
+      'walking-${const Uuid().v4()}',
+      boundedText(name, 100),
+    );
+  }
+  return parsePack(
+    value['type'] == 'FeatureCollection'
+        ? {
+            'format': 'AMID_OFFGRID_PACK',
+            'version': 1,
+            'id': 'map-${const Uuid().v4()}',
+            'title': name.substring(0, name.length.clamp(0, 200)),
+            'license': 'Користувацький GeoJSON.',
+            'articles': [],
+            'map': value,
+          }
+        : value,
+  );
+}

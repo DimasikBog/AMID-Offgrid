@@ -37,3 +37,19 @@ The app does not bundle commercial music. Imported audio retains its own rights.
 Wikimedia Commons downloads retain source, author and license metadata (CC BY,
 CC BY-SA, CC0 or public-domain declarations); these are not relicensed as MIT.
 See [music guide](docs/GAMES_AND_MUSIC.md).
+
+## Street and walking-network data
+
+Detailed street tiles and downloaded walking graphs use OpenStreetMap data under
+ODbL 1.0: https://www.openstreetmap.org/copyright . Graph packs retain attribution
+and an OSM snapshot note; exports identify their source and offline calculation.
+The AMID MIT license does not relicense this derived geographic database.
+Street rendering uses Protomaps; walking preparation explicitly contacts the
+selected public Overpass instance (FOSSGIS or Private.coffee). No router binary
+from Organic Maps, Valhalla or GraphHopper is bundled.
+
+The Kolín/Pražská JSON fixture and prepared example contain a small OSM data
+extract under the same ODbL terms. Their source URL and retrieval date are
+retained in the fixture. Editing metadata and unrelated relation records were
+removed; pedestrian topology was retained. The editing API is not used as an
+in-app read-only bulk source; production area preparation uses Overpass or files.

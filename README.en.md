@@ -1,5 +1,7 @@
 # AMID Offgrid
 
+**0.13.0+22 candidate:** bounded OSM walking-network preparation, on-device pedestrian route calculation, local street-name search and foreground GPS guidance. Driving/cycling remain online; map images are prepared separately. No automatic rerouting. See [acceptance and limits](docs/OFFLINE_WALKING.md). New candidate results must be verified independently of earlier releases.
+
 [Українська](README.md) · English
 
 Open-source Flutter app for offline knowledge, notes, maps and local AI.

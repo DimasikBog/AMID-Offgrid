@@ -258,6 +258,8 @@ class _OffgridShellState extends State<OffgridShell>
 
   void _lite() => unawaited(
     guarded(context, () async {
+      services.streets.cancelDownload();
+      await services.music.pause();
       await services.assistant.unload();
       await services.nearby.stop();
       if (!mounted) return;
@@ -320,7 +322,7 @@ class _OffgridShellState extends State<OffgridShell>
       navigate: _navigate,
       openPacks: _packs,
     ),
-    3 => MapScreen(services: services, navigate: _navigate),
+    3 => MapScreen(services: services, navigate: _navigate, active: _tab == 3),
     4 => MessagesScreen(services: services),
     _ => LeisureScreen(music: services.music),
   };

@@ -12,8 +12,8 @@ android {
         applicationId = "com.amid.offgrid.wear"
         minSdk = 30
         targetSdk = 36
-        versionCode = 21
-        versionName = "0.12.0"
+        versionCode = 22
+        versionName = "0.13.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     compileOptions {

@@ -7,12 +7,60 @@ import 'package:http/http.dart' as http;
 
 import '../models/data.dart';
 import '../models/route_network.dart';
+import 'store.dart';
 
 class MapPlace {
   const MapPlace(this.name, this.point, {this.detail = '', this.regionId});
   final String name, detail;
   final String? regionId;
   final RoutePoint point;
+}
+
+List<MapPlace> localMapPlaces(AppStore store, String query) {
+  final text = query.trim().toLowerCase();
+  if (text.isEmpty) throw const FormatException('Введи назву або координати.');
+  final places = <MapPlace>[
+    for (final pin in store.pins)
+      if (pin.name.toLowerCase().contains(text))
+        MapPlace(
+          pin.name,
+          RoutePoint(pin.latitude, pin.longitude),
+          detail: 'Твоя точка',
+        ),
+    for (final region in store.streetRegions)
+      if (region.title.toLowerCase().contains(text))
+        MapPlace(
+          region.title,
+          RoutePoint(
+            region.bounds.centerLatitude,
+            region.bounds.centerLongitude,
+          ),
+          detail: 'Збережена область',
+          regionId: region.id,
+        ),
+  ];
+  for (final pack in store.packs) {
+    final raw = pack['routing'];
+    if (raw is! Map || raw['profile'] != 'foot' || raw['synthetic'] != false) {
+      continue;
+    }
+    final nodes = {for (final n in raw['nodes'] as List) (n as Map)['id']: n};
+    final seen = <String>{};
+    for (final edge in raw['edges'] as List) {
+      final name = edge['name'] as String;
+      if (!name.toLowerCase().contains(text) || !seen.add(name)) continue;
+      final node = nodes[edge['from']] as Map;
+      places.add(
+        MapPlace(
+          name,
+          RoutePoint.parse(node['coordinate']),
+          detail: 'Офлайн · ${pack['title']}',
+        ),
+      );
+      if (places.length >= 50) return places.take(50).toList();
+    }
+  }
+  return places.take(50).toList();
 }
 
 MapPlace? coordinatePlace(String query) {
@@ -169,12 +217,26 @@ class RoadDirections {
     this.mode,
     this.points,
     this.meters,
-    this.seconds,
-  );
+    this.seconds, {
+    this.offline = false,
+    this.source = 'FOSSGIS / OpenStreetMap',
+    this.packId,
+    this.network,
+    this.startGap = 0,
+    this.endGap = 0,
+  });
   final MapPlace from, to;
   final String mode;
   final List<RoutePoint> points;
   final double meters, seconds;
+  final bool offline;
+  final String source;
+  final String? packId;
+  final Json? network;
+  final double startGap, endGap;
+  String get sourceUrl => offline
+      ? 'https://www.openstreetmap.org/'
+      : 'https://routing.openstreetmap.de/';
   static RoadDirections parse(
     Json data,
     MapPlace from,
@@ -235,7 +297,12 @@ class RoadDirections {
           'distance_m': meters,
           'duration_s': seconds,
           'travel_mode': mode,
-          'source': 'FOSSGIS / OpenStreetMap',
+          'source': source,
+          'offline_calculation': offline,
+          if (offline) 'license': 'OpenStreetMap ODbL 1.0',
+          if (packId != null) 'network_id': packId,
+          if (offline) 'start_snap_m': startGap,
+          if (offline) 'end_snap_m': endGap,
         },
         'geometry': {
           'type': 'LineString',

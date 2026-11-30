@@ -138,6 +138,10 @@ class _PreparationScreenState extends State<PreparationScreen> {
                       Text(
                         'Власні карти MBTiles: $maps · збережені точки: ${store.pins.length}',
                       ),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Пішохідних мереж для розрахунку без інтернету: ${store.packs.where((p) => p['routing'] is Map && p['routing']['profile'] == 'foot').length}',
+                      ),
                       const SizedBox(height: 10),
                       OutlinedButton.icon(
                         onPressed: openMap,

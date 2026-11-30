@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../models/route_network.dart';
 import '../services/map_lookup.dart';
 import '../services/store.dart';
 import '../widgets/common.dart';
@@ -18,7 +17,7 @@ class _PlaceSearchScreenState extends State<PlaceSearchScreen> {
   bool _busy = false;
   String
   _message =
-      'Без мережі доступні твої точки, назви областей і введення координат. Для пошуку інших адрес натисни «Онлайн».',
+      'Без мережі доступні твої точки, збережені області, вулиці підготовлених пішохідних мереж і координати. Для пошуку інших адрес натисни «Онлайн».',
   _source = '';
   @override
   void dispose() {
@@ -41,30 +40,7 @@ class _PlaceSearchScreenState extends State<PlaceSearchScreen> {
       } else if (online) {
         places = await _lookup.search(query);
       } else {
-        if (query.isEmpty) {
-          throw const FormatException('Введи назву або координати.');
-        }
-        final text = query.toLowerCase();
-        places = [
-          for (final pin in widget.store.pins)
-            if (pin.name.toLowerCase().contains(text))
-              MapPlace(
-                pin.name,
-                RoutePoint(pin.latitude, pin.longitude),
-                detail: 'Твоя точка',
-              ),
-          for (final region in widget.store.streetRegions)
-            if (region.title.toLowerCase().contains(text))
-              MapPlace(
-                region.title,
-                RoutePoint(
-                  region.bounds.centerLatitude,
-                  region.bounds.centerLongitude,
-                ),
-                detail: 'Збережена область',
-                regionId: region.id,
-              ),
-        ].take(50).toList();
+        places = localMapPlaces(widget.store, query);
       }
       if (mounted) {
         setState(() {
