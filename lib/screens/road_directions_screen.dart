@@ -79,7 +79,8 @@ class _RoadDirectionsScreenState extends State<RoadDirectionsScreen>
 
   void _storeChanged() {
     if (!mounted || !widget.offline) return;
-    if (!identical(_network, _pack?['routing'])) {
+    if ((_network == null && _packs.isNotEmpty) ||
+        !identical(_network, _pack?['routing'])) {
       setState(() {
         _cancel();
         _result = null;

@@ -47,3 +47,9 @@ The AMID MIT license does not relicense this derived geographic database.
 Street rendering uses Protomaps; walking preparation explicitly contacts the
 selected public Overpass instance (FOSSGIS or Private.coffee). No router binary
 from Organic Maps, Valhalla or GraphHopper is bundled.
+
+The Kolín/Pražská JSON fixture and prepared example contain a small OSM data
+extract under the same ODbL terms. Their source URL and retrieval date are
+retained in the fixture. Editing metadata and unrelated relation records were
+removed; pedestrian topology was retained. The editing API is not used as an
+in-app read-only bulk source; production area preparation uses Overpass or files.

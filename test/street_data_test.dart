@@ -15,6 +15,22 @@ import 'support.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('reopening the already selected map does not rewrite persistent preferences', () async {
+    final f = await openTestStore();
+    final service = StreetService(f.store);
+    await f.store.setStreetMode('overview');
+    var writes = 0;
+    f.store.addListener(() => writes++);
+    try {
+      await service.selectMode('overview');
+      await service.selectMode('overview');
+      expect(writes, 0);
+    } finally {
+      service.dispose();
+      await f.store.close();
+      await f.root.delete(recursive: true);
+    }
+  });
   test('planner bounds planet requests and deduplicates dateline tiles', () {
     expect(
       () => StreetBounds(-180, -85, 180, 85).tiles(15),

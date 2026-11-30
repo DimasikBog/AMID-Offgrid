@@ -335,14 +335,14 @@ class RouteNetwork {
 
   _Snap _snap(RoutePoint query) {
     _Snap? best;
+    final cosine = math
+        .cos(query.latitude * math.pi / 180)
+        .abs()
+        .clamp(.000001, 1);
     for (final edge in edges) {
       var along = 0.0;
       for (var i = 1; i < edge.points.length; i++) {
         final a = edge.points[i - 1], b = edge.points[i];
-        final cosine = math
-            .cos(query.latitude * math.pi / 180)
-            .abs()
-            .clamp(.000001, 1);
         final dx = (b.longitude - a.longitude) * cosine,
             dy = b.latitude - a.latitude;
         final denominator = dx * dx + dy * dy;

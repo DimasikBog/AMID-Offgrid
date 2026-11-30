@@ -107,7 +107,9 @@ class StreetService extends ChangeNotifier {
         opened = SavedStreetProvider(region, storage, onError: tileFailed);
         dataDate = region.data['dataDate'] as String? ?? '';
       }
-      await store.setStreetMode(value, checkActive: check);
+      if (store.streetMode != value) {
+        await store.setStreetMode(value, checkActive: check);
+      }
       check();
       provider = opened;
       opened = null;

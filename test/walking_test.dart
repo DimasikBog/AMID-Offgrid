@@ -13,6 +13,8 @@ import 'package:amid_offgrid/models/walking_network.dart';
 import 'package:amid_offgrid/services/backup_codec.dart';
 import 'package:amid_offgrid/services/map_lookup.dart';
 import 'package:amid_offgrid/services/walking_download.dart';
+import 'package:amid_offgrid/services/route_worker.dart';
+import 'package:amid_offgrid/services/document_codec.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -44,6 +46,34 @@ RouteNetwork network(Json data) =>
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('real Kolin OSM JSON imports offline and matches independent road distances', () async {
+    final bytes = File('test/fixtures/kolin_walking_osm.json')
+        .readAsBytesSync();
+    final pack = documentPack(
+      decodeDocument('Kolin OSM.json', bytes),
+      'Kolin OSM',
+    );
+    final worker = RouteWorker();
+    try {
+      final result = await worker.calculate({
+        'network': pack['routing'],
+        'fromCoordinate': [15.1993724, 50.0282159],
+        'toCoordinate': [15.2005414, 50.0279765],
+      });
+      expect(result.meters, closeTo(87.65196179702005, .01));
+      expect(result.points, hasLength(6));
+      expect(result.legs.every((l) => l.edge.name == 'Pražská'), isTrue);
+      expect(pack['license'], contains('ODbL'));
+      expect(pack['routing']['profile'], 'foot');
+      final example = parsePack(
+        decodeObject(File('examples/kolin_walking.json').readAsStringSync()),
+      );
+      expect(example['routing']['profile'], 'foot');
+      expect(example['articles'], hasLength(1));
+    } finally {
+      worker.dispose();
+    }
+  });
   test(
     'OSM IDs define junctions, names survive canonical profile roundtrip',
     () {

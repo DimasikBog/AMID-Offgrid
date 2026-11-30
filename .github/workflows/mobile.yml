@@ -86,8 +86,8 @@ jobs:
           mkdir -p dist
           cp build/app/outputs/flutter-apk/app-release.apk dist/AMID_Offgrid_android_arm64.apk
           mkdir -p dist/docs dist/examples
-          cp docs/OFFLINE_ROUTES.md docs/OFFLINE_MAPS.md dist/docs/
-          cp examples/route_network.json dist/examples/
+          cp docs/OFFLINE_ROUTES.md docs/OFFLINE_MAPS.md docs/OFFLINE_WALKING.md dist/docs/
+          cp examples/route_network.json examples/kolin_walking.json dist/examples/
           python3 scripts/verify_apk.py dist/AMID_Offgrid_android_arm64.apk
           python3 scripts/create_manifest.py --artifact dist/AMID_Offgrid_android_arm64.apk --platform android --signing development --commit "$GITHUB_SHA" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --quality success --bundled-starter
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
@@ -122,8 +122,8 @@ jobs:
           mkdir -p dist
           ditto -c -k --sequesterRsrc --keepParent build/ios/iphoneos/Runner.app dist/AMID_Offgrid_iOS_unsigned.zip
           mkdir -p dist/docs dist/examples
-          cp docs/OFFLINE_ROUTES.md docs/OFFLINE_MAPS.md dist/docs/
-          cp examples/route_network.json dist/examples/
+          cp docs/OFFLINE_ROUTES.md docs/OFFLINE_MAPS.md docs/OFFLINE_WALKING.md dist/docs/
+          cp examples/route_network.json examples/kolin_walking.json dist/examples/
           python3 scripts/package_ios.py build/ios/iphoneos/Runner.app dist/AMID_Offgrid_iOS_unsigned.ipa
           python3 scripts/create_manifest.py --artifact dist/AMID_Offgrid_iOS_unsigned.zip --artifact dist/AMID_Offgrid_iOS_unsigned.ipa --platform ios --signing unsigned --commit "$GITHUB_SHA" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --quality success --bundled-starter
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
@@ -175,7 +175,7 @@ jobs:
           if (-not $p.WaitForExit(240000)) { $p.Kill(); throw 'Desktop probe timed out' }
           Get-Content probe.log,probe-errors.log
           if ($p.ExitCode -ne 0 -or -not (Select-String -Path probe.log -Pattern AMID_FULL_SETUP_OK -Quiet)) { throw 'Desktop persistence probe failed' }
-          python scripts/package_desktop.py build/windows/x64/runner/Release dist/AMID_Offgrid_Windows_x64.zip --extra LICENSE --extra THIRD_PARTY_NOTICES.md --extra docs/INSTALL.md
+          python scripts/package_desktop.py build/windows/x64/runner/Release dist/AMID_Offgrid_Windows_x64.zip --extra LICENSE --extra THIRD_PARTY_NOTICES.md --extra docs/INSTALL.md --extra docs/OFFLINE_WALKING.md --extra examples/kolin_walking.json
           python scripts/create_manifest.py --artifact dist/AMID_Offgrid_Windows_x64.zip --platform windows --signing unsigned --commit "$env:GITHUB_SHA" --run-url "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID" --quality success --bundled-starter
       - name: Probe Linux persistence and package the complete bundle
         if: matrix.platform == 'linux'
@@ -184,7 +184,7 @@ jobs:
           set -euo pipefail
           LIBGL_ALWAYS_SOFTWARE=1 timeout 240s xvfb-run -a build/linux/x64/release/bundle/amid_offgrid --self-test-full | tee probe.log
           grep -q AMID_FULL_SETUP_OK probe.log
-          python3 scripts/package_desktop.py build/linux/x64/release/bundle dist/AMID_Offgrid_Linux_x64.zip --extra LICENSE --extra THIRD_PARTY_NOTICES.md --extra docs/INSTALL.md
+          python3 scripts/package_desktop.py build/linux/x64/release/bundle dist/AMID_Offgrid_Linux_x64.zip --extra LICENSE --extra THIRD_PARTY_NOTICES.md --extra docs/INSTALL.md --extra docs/OFFLINE_WALKING.md --extra examples/kolin_walking.json
           python3 scripts/create_manifest.py --artifact dist/AMID_Offgrid_Linux_x64.zip --platform linux --signing unsigned --commit "$GITHUB_SHA" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --quality success --bundled-starter
       - name: Package unsigned macOS candidate
         if: matrix.platform == 'macos'
@@ -193,7 +193,7 @@ jobs:
           set -euo pipefail
           mkdir -p stage-macos/AMID_DOCUMENTATION dist
           ditto 'build/macos/Build/Products/Release/AMID Offgrid.app' 'stage-macos/AMID Offgrid.app'
-          cp LICENSE THIRD_PARTY_NOTICES.md docs/INSTALL.md stage-macos/AMID_DOCUMENTATION/
+          cp LICENSE THIRD_PARTY_NOTICES.md docs/INSTALL.md docs/OFFLINE_WALKING.md examples/kolin_walking.json stage-macos/AMID_DOCUMENTATION/
           lipo -archs 'stage-macos/AMID Offgrid.app/Contents/MacOS/AMID Offgrid' > stage-macos/BUILD_ARCHITECTURE.txt
           ditto -c -k --sequesterRsrc stage-macos dist/AMID_Offgrid_macOS.zip
           python3 scripts/create_manifest.py --artifact dist/AMID_Offgrid_macOS.zip --platform macos --signing unsigned --commit "$GITHUB_SHA" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --quality success --bundled-starter
@@ -292,7 +292,7 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: flutter build web --release --no-pub --no-web-resources-cdn
       - run: python3 scripts/build_web_cache.py build/web
-      - run: python3 scripts/package_desktop.py build/web dist/AMID_Offgrid_Web.zip --extra LICENSE --extra THIRD_PARTY_NOTICES.md --extra docs/INSTALL.md
+      - run: python3 scripts/package_desktop.py build/web dist/AMID_Offgrid_Web.zip --extra LICENSE --extra THIRD_PARTY_NOTICES.md --extra docs/INSTALL.md --extra docs/OFFLINE_WALKING.md --extra examples/kolin_walking.json
       - run: python3 scripts/create_manifest.py --artifact dist/AMID_Offgrid_Web.zip --platform web --signing unsigned --commit "$GITHUB_SHA" --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --quality success
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         with:

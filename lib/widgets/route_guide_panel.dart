@@ -154,6 +154,7 @@ class _RouteGuidePanelState extends State<RouteGuidePanel>
       );
       _freshness = Timer.periodic(const Duration(seconds: 5), (_) {
         if (mounted &&
+            !_stale &&
             _last != null &&
             DateTime.now().difference(_last!.time) >
                 const Duration(seconds: 15)) {

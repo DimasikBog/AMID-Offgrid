@@ -147,6 +147,10 @@ class _WalkingDownloadScreenState extends State<WalkingDownloadScreen>
               ),
               const SizedBox(height: 12),
               const Text(walkingLicense),
+              const SizedBox(height: 12),
+              const Text(
+                'Якщо джерело недоступне, у «Пакетах» можна імпортувати підготовлений файл OSM JSON із вузлами й дорогами. Після імпорту пішохідний розрахунок також працює без інтернету.',
+              ),
               if (problem != null)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 14),

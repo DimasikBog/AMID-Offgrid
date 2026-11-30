@@ -7,6 +7,8 @@ import 'package:amid_offgrid/screens/road_directions_screen.dart';
 import 'package:amid_offgrid/screens/walking_download_screen.dart';
 import 'package:amid_offgrid/services/map_lookup.dart';
 import 'package:amid_offgrid/services/walking_download.dart';
+import 'package:amid_offgrid/services/services.dart';
+import 'package:amid_offgrid/screens/map_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,6 +35,104 @@ void main() {
     await tester.tap(find.text('Координати'));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('an empty offline planner notices a newly imported network', (
+    tester,
+  ) async {
+    final f = (await tester.runAsync(openTestStore))!;
+    await tester.pumpWidget(
+      app(RoadDirectionsScreen(store: f.store, offline: true)),
+    );
+    await tester.pumpAndSettle();
+    await tester.runAsync(
+      () => f.store.importKnowledge(
+        walkingPack(fixture.osm(), 'late-network', 'Нова мережа'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Нова мережа'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await f.store.close();
+      await f.root.delete(recursive: true);
+    });
+  });
+
+  testWidgets(
+    'offline walking route reaches the map and remains usable at 320px with large text',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final f = (await tester.runAsync(openTestStore))!;
+      await tester.runAsync(
+        () => f.store.importKnowledge(
+          walkingPack(fixture.osm(), 'map-network', 'Парк'),
+        ),
+      );
+      await tester.runAsync(() => f.store.setStreetMode('overview'));
+      final services = Services(f.store);
+      var scale = 1.0;
+      Widget root() => MaterialApp(
+        locale: const Locale('uk'),
+        supportedLocales: const [Locale('uk')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(scale)),
+          child: child!,
+        ),
+        home: Scaffold(
+          body: MapScreen(services: services, navigate: (_) {}),
+        ),
+      );
+      await tester.pumpWidget(root());
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Побудувати маршрут'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Офлайн пішки'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Обрати старт'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), '50, 15.0002');
+      await tester.tap(find.text('На пристрої'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Координати'));
+      await tester.pumpAndSettle();
+      await chooseFinish(tester);
+      final build = find.widgetWithText(FilledButton, 'Побудувати маршрут');
+      await tester.ensureVisible(build);
+      await tester.tap(build);
+      for (var i = 0; i < 100; i++) {
+        await tester.pump();
+        if (find.text('Маршрут готовий').evaluate().isNotEmpty) break;
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+      }
+      await tester.scrollUntilVisible(find.text('Показати на карті'), 120);
+      await tester.tap(find.text('Показати на карті'));
+      await tester.pumpAndSettle();
+      expect(find.text('Почати GPS-супровід'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      scale = 2;
+      tester.view.physicalSize = const Size(320, 280);
+      await tester.pumpWidget(root());
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await tester.ensureVisible(find.text('Почати GPS-супровід'));
+      await tester.pumpAndSettle();
+      expect(find.text('Почати GPS-супровід').hitTestable(), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+      services.dispose();
+      await tester.runAsync(() async {
+        await f.store.close();
+        await f.root.delete(recursive: true);
+      });
+    },
+  );
 
   for (final cancel in [false, true]) {
     testWidgets(

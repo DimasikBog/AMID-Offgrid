@@ -89,12 +89,12 @@ class RouteProgress {
       return RouteReading(GuideStatus.inaccurate, meters - _progress, 0);
     }
     var distance = double.infinity, along = 0.0;
+    final cos = math
+        .cos(fix.point.latitude * math.pi / 180)
+        .abs()
+        .clamp(.000001, 1);
     for (var i = 1; i < points.length; i++) {
       final a = points[i - 1], b = points[i];
-      final cos = math
-          .cos(fix.point.latitude * math.pi / 180)
-          .abs()
-          .clamp(.000001, 1);
       final dx = (b.longitude - a.longitude) * cos,
           dy = b.latitude - a.latitude;
       final denominator = dx * dx + dy * dy;

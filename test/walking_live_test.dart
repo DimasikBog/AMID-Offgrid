@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:convert';
 
 import 'package:amid_offgrid/models/route_network.dart';
+import 'package:amid_offgrid/models/data.dart';
 import 'package:amid_offgrid/models/street_map.dart';
 import 'package:amid_offgrid/models/walking_network.dart';
 import 'package:amid_offgrid/services/walking_download.dart';
@@ -50,13 +51,26 @@ void main() {
                   '${Directory.systemTemp.path}/amid-walking-evidence',
             );
             await evidence.create(recursive: true);
-            await File('${evidence.path}/network.json').writeAsString(
-              jsonEncode({
-                'format': 'AMID_OFFGRID_PACK',
-                'version': 1,
-                ...pack,
-              }),
-            );
+            final portable = {
+              'format': 'AMID_OFFGRID_PACK',
+              'version': 1,
+              ...pack,
+              'articles': [
+                for (final article in pack['articles'] as List)
+                  {
+                    'id': (article['key'] as String).substring(
+                      (pack['id'] as String).length + 2,
+                    ),
+                    'title': article['title'],
+                    'body': article['body'],
+                    'category': article['category'],
+                    'source': article['source'],
+                  },
+              ],
+            };
+            expect(parsePack(portable)['routing']['profile'], 'foot');
+            await File('${evidence.path}/network.json')
+                .writeAsString(jsonEncode(portable));
             await File('${evidence.path}/result.json').writeAsString(
               jsonEncode({
                 'source': source.value,
@@ -94,4 +108,9 @@ void main() {
   );
 }
 
-class _LiveHttp extends HttpOverrides {}
+class _LiveHttp extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext? context) =>
+      super.createHttpClient(context)
+        ..findProxy = HttpClient.findProxyFromEnvironment;
+}

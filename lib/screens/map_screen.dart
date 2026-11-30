@@ -991,7 +991,7 @@ class _MapScreenState extends State<MapScreen> {
       );
     }
 
-    final content = Column(
+    Widget content(double mapHeight) => Column(
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 14),
@@ -1141,7 +1141,8 @@ class _MapScreenState extends State<MapScreen> {
               ],
             ),
           ),
-        Expanded(
+        SizedBox(
+          height: mapHeight,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(20),
             child: Stack(
@@ -1322,28 +1323,15 @@ class _MapScreenState extends State<MapScreen> {
       ],
     );
     return LayoutBuilder(
-      builder: (context, constraints) {
-        final scaler = MediaQuery.textScalerOf(context);
-        final scale = [12.0, 16.0, 22.0]
-            .map((size) => scaler.scale(size) / size)
-            .reduce((a, b) => a > b ? a : b);
-        final minimum =
-            (480 +
-                (route == null && roadRoute == null ? 0 : 210) +
-                (streets.error == null ? 0 : 100) +
-                (streets.busy ? 80 : 0)) *
-            scale;
-        if (constraints.maxHeight >= minimum) return content;
-        return Scrollbar(
+      builder: (context, constraints) => Scrollbar(
+        controller: _scroll,
+        thumbVisibility: true,
+        interactive: true,
+        child: SingleChildScrollView(
           controller: _scroll,
-          thumbVisibility: true,
-          interactive: true,
-          child: SingleChildScrollView(
-            controller: _scroll,
-            child: SizedBox(height: minimum, child: content),
-          ),
-        );
-      },
+          child: content((constraints.maxHeight * .65).clamp(300.0, 720.0)),
+        ),
+      ),
     );
   }
 }
