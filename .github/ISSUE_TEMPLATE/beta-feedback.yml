@@ -1,0 +1,88 @@
+name: Beta feedback and rating
+description: Rate AMID Offgrid beta and share feedback
+title: "[Beta feedback] "
+labels: ["beta-feedback"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - iPhone / iOS
+        - Windows 10/11
+        - Android
+        - macOS
+        - Linux
+        - Apple Watch / watchOS
+        - Wear OS
+        - Web
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: "e.g. 0.13.0-beta.22"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and OS version
+      placeholder: "e.g. iPhone 17 Pro Max, iOS 26"
+    validations:
+      required: true
+  - type: dropdown
+    id: overall
+    attributes:
+      label: Overall rating (1–5)
+      options: ["1 - Poor", "2 - Below average", "3 - Average", "4 - Good", "5 - Excellent"]
+    validations:
+      required: true
+  - type: dropdown
+    id: stability
+    attributes:
+      label: Stability rating (1–5)
+      options: ["1 - Poor", "2 - Below average", "3 - Average", "4 - Good", "5 - Excellent"]
+    validations:
+      required: true
+  - type: dropdown
+    id: usability
+    attributes:
+      label: Usability rating (1–5)
+      options: ["1 - Poor", "2 - Below average", "3 - Average", "4 - Good", "5 - Excellent"]
+    validations:
+      required: true
+  - type: dropdown
+    id: offline
+    attributes:
+      label: Offline feature rating
+      options: ["1 - Poor", "2 - Below average", "3 - Average", "4 - Good", "5 - Excellent", "Not applicable"]
+    validations:
+      required: true
+  - type: textarea
+    id: positives
+    attributes:
+      label: What worked well?
+    validations:
+      required: false
+  - type: textarea
+    id: problems
+    attributes:
+      label: Problems or bugs
+      description: Steps to reproduce, expected result and actual result. Remove personal data.
+    validations:
+      required: false
+  - type: textarea
+    id: ideas
+    attributes:
+      label: Suggestions
+    validations:
+      required: false
+  - type: dropdown
+    id: recommend
+    attributes:
+      label: Would you recommend the beta?
+      options: ["Yes", "No", "Not sure"]
+    validations:
+      required: true
