@@ -1,37 +1,28 @@
-# Native installation and store distribution
+# AMID Offgrid — Native installation, priority devices
 
-AMID Offgrid is being prepared for native installation. The web/PWA shortcut is an optional access method, not the primary distribution method.
+**Primary verification devices:** the user's iPhone and ASUS TUF Gaming F15 laptop running Windows. Android is a secondary CI target and is not required for primary acceptance.
 
-## Native package targets
+## Priority deliverables
 
-| Platform | Package target | Status |
+| Device/platform | Intended installation experience | Current CI output / status |
 |---|---|---|
-| Android | Release APK for direct installation; AAB for Google Play submission | CI build configured; not store-published |
-| iOS | Signed IPA / App Store Connect build | Requires Apple signing and developer account; CI currently produces unsigned build output only |
-| Windows | Flutter release bundle; later installer (MSIX) | CI artifact, not installer yet |
-| macOS | `.app` bundle in ZIP | CI artifact; signing/notarization still required for public distribution |
-| Linux | release bundle archive | CI artifact; packaging into AppImage/deb remains future work |
-| Web | website/PWA | Secondary option |
+| iPhone / iOS | App Store or signed IPA via an approved Apple distribution method | Unsigned iOS `.app` CI artifact; cannot install on the user's iPhone without signing/provisioning |
+| ASUS TUF F15 / Windows x64 | Installer (prefer signed MSIX); install/uninstall via Windows, Start menu entry and updates | Flutter release bundle CI artifact; installer packaging and hardware acceptance remain pending |
+| Android | Play Store or release APK | Secondary; not the user's test device |
+| Web/PWA | Optional web access | Existing Pages deployment; not the intended native experience |
 
-## Build artifacts
+## CI
 
-The workflow **Native install builds** runs manually or on `main` pushes and published releases. It attempts Android APK, Windows, Linux and Apple builds and uploads them as workflow artifacts. Build success is only established by the workflow run, not by this document.
+The **Priority native builds (iPhone + Windows)** workflow builds Windows x64 and an unsigned iOS release app on GitHub Actions. Artifacts are available only after a successful workflow run. These artifacts are not store packages.
 
-## Google Play
+## iPhone distribution
 
-1. Configure Android release signing in protected GitHub Actions secrets (keystore, store password, key password and alias).
-2. Produce an Android App Bundle (`flutter build appbundle --release`).
-3. Configure Play Console app listing, privacy policy, data safety, testing tracks and signing.
-4. Upload the AAB and use internal testing before public rollout.
+An unsigned `.app` cannot be installed on a typical iPhone. Device installation and App Store release require signing and provisioning through Apple-supported workflows. Options include an Apple Developer account and Xcode/App Store Connect, TestFlight for beta distribution, and App Store release. We will not claim the iPhone app is installed or tested until the user can install and run it on the physical phone.
 
-## Apple App Store
+## Windows installation goal
 
-A signed IPA cannot be produced without Apple's signing identity/provisioning setup. Configure signing credentials securely in CI, then archive and upload through App Store Connect. An iPhone app cannot be installed like a Play Store app from a normal website without an Apple-approved distribution method.
+The immediate test target is the ASUS TUF Gaming F15. The next packaging milestone is a signed MSIX or conventional installer that registers the app, creates Start-menu shortcuts, supports clean uninstall and has a clear upgrade path. The current CI folder is not an installer. Windows physical testing must cover launch, offline maps, local files, audio, permissions, backup/restore and uninstall/reinstall.
 
-## Windows
+## Store readiness
 
-The current CI output is the Flutter release folder. Next packaging milestone is a signed MSIX installer with app identity and update support. Avoid unsigned installer distribution as a final consumer experience.
-
-## Release process
-
-Publish a GitHub Release with versioned assets and checksums. The Download Center should link to platform-specific installers only when the release actually contains those assets. Do not label CI artifacts as store-ready installers.
+Store publication requires platform accounts, signing, privacy/data disclosures, screenshots, store metadata, review and platform-specific testing. The repository build workflow alone does not publish to either store.
