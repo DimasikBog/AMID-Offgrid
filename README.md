@@ -248,6 +248,15 @@ Meshtastic LoRa-вузли. Є pin-to-pin, порядок першої збір�
 - Окремий режим постійного Android-підпису, автоматична упаковка unsigned IPA,
   маніфести source SHA/run ID/контрольних сум і перевірки пакування.
 
+
+## Центр завантаження та популярності
+
+- [Download Center (HTML)](docs/download-center.html) — платформи, публічні метрики та локальна перевірка SHA-256.
+- [Коротке встановлення](docs/INSTALL_EASY.md)
+- [Статистика та Traffic](docs/ACTIVITY.md)
+- [Weekly metrics snapshots](metrics/README.md) — автоматичний збір публічних метрик; Traffic доступний лише з власницьким токеном.
+- [Latest releases](https://github.com/DimasikBog/AMID-Offgrid/releases/latest).
+
 ## Основні функції
 
 Довідник зберігає матеріали в SQLite та шукає текст локально. Підтримуються
