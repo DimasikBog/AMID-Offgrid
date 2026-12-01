@@ -1,4 +1,17 @@
-<!-- AMID_INSTALL_ACTIVITY -->
+<!-- AMID_INSTALL_ACTIVITY -->\n<!-- PLATFORM_BETA_LINKS -->
+## Відкритий бета-тест на всіх платформах
+
+AMID Offgrid готується до тестування на iPhone, Windows, Android, macOS, Linux, Web, Apple Watch та Wear OS. **Першочергове фізичне тестування:** iPhone і Windows (ASUS TUF Gaming F15). Інші платформи перевірятимуть CI та добровільні тестери.
+
+- [Програма бета-тестування, оцінки й звіти](docs/BETA_TESTING.md)
+- [Матриця платформ і статусів](docs/PLATFORM_MATRIX.md)
+- [Залишити оцінку / bug report](https://github.com/DimasikBog/AMID-Offgrid/issues/new?template=beta-feedback.yml)
+
+Збірка CI не означає тестування на фізичному пристрої. watchOS та Wear OS потребують окремих wearable-цілей; вони не вважаються готовими лише через компіляцію мобільного застосунку.
+
+---
+
+
 ## AMID Offgrid — швидке встановлення та статус
 
 **Актуальний тестовий реліз:** [0.13.0-beta.22](https://github.com/DimasikBog/AMID-Offgrid/releases/tag/v0.13.0-beta.22) · [Всі релізи](https://github.com/DimasikBog/AMID-Offgrid/releases) · [Встановлення](docs/INSTALL_EASY.md) · [Активність та статистика](docs/ACTIVITY.md)
