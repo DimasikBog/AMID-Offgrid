@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMID Offgrid — Download Center</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#0b1020;color:#e8eefb;font:16px system-ui;line-height:1.55}
+main{max-width:980px;margin:auto;padding:28px 18px}.hero,.panel{background:#121a2d;border:1px solid #293650;border-radius:20px;padding:22px;margin:14px 0}
+h1{font-size:clamp(28px,5vw,48px);margin:0}a{color:#8ac7ff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{border:1px solid #293650;border-radius:15px;padding:16px;background:#0e1628}.btn{display:inline-block;padding:10px 15px;border-radius:12px;background:#b8e3ff;color:#081324;text-decoration:none;font-weight:700}
+small,.muted{color:#a7b5ca}.metrics{display:flex;flex-wrap:wrap;gap:12px}.metric{flex:1;min-width:120px;background:#0e1628;padding:15px;border-radius:12px}.num{font-size:25px;font-weight:700}.status{margin-top:8px}.list{overflow-wrap:anywhere}
+</style><main><header class="hero"><p>AMID ELECTRIC · OPEN SOURCE</p><h1>AMID Offgrid</h1><p>Офлайн знання, карти, локальний AI, резервні копії та зв'язок.</p><div id="release" class="status">Завантаження інформації про реліз…</div><p><a class="btn" href="https://github.com/DimasikBog/AMID-Offgrid/releases/latest">Завантажити останню версію</a> <a href="https://dimasikbog.github.io/AMID-Offgrid/">Web / PWA</a></p></header>
+<section class="panel"><h2>Завантаження для пристрою</h2><div class="grid">
+<div class="tile"><h3>Android</h3><p>APK (ARM64) із Releases</p><a href="https://github.com/DimasikBog/AMID-Offgrid/releases/latest">Відкрити пакети ↗</a></div>
+<div class="tile"><h3>iPhone</h3><p>Web/PWA без підпису або native IPA з підписуванням</p><a href="https://dimasikbog.github.io/AMID-Offgrid/">Відкрити Web ↗</a></div>
+<div class="tile"><h3>Windows</h3><p>ZIP; розпакуй усю папку та запускай EXE</p><a href="https://github.com/DimasikBog/AMID-Offgrid/releases/latest">ZIP у релізі ↗</a></div>
+<div class="tile"><h3>Linux</h3><p>ZIP; запуск amid_offgrid</p><a href="https://github.com/DimasikBog/AMID-Offgrid/releases/latest">ZIP у релізі ↗</a></div>
+<div class="tile"><h3>macOS</h3><p>ZIP; може знадобитися підписування/довіра</p><a href="https://github.com/DimasikBog/AMID-Offgrid/releases/latest">ZIP у релізі ↗</a></div>
+<div class="tile"><h3>Web</h3><p>Доступ із браузера та додавання на домашній екран</p><a href="https://dimasikbog.github.io/AMID-Offgrid/">Відкрити ↗</a></div>
+<div class="tile"><h3>Wear OS</h3><p>APK для годинника у релізі</p><a href="https://github.com/DimasikBog/AMID-Offgrid/releases/latest">Пакети ↗</a></div>
+<div class="tile"><h3>Apple Watch</h3><p>Native-кандидат; встановлення потребує підпису</p><a href="https://github.com/DimasikBog/AMID-Offgrid/releases/latest">Пакети ↗</a></div>
+</div></section>
+<section class="panel"><h2>Публічна статистика</h2><div class="metrics" id="metrics"><div class="metric">Завантаження…</div></div><p class="muted">Це публічні метадані. Views/unique visitors/clones Traffic доступні власникам у Insights → Traffic, зазвичай лише за останні 14 днів.</p></section>
+<section class="panel"><h2>Перевір SHA-256</h2><p>Обчислення локально у браузері; файл не відправляється на сервер.</p><input type="file" id="file"><input placeholder="SHA-256 з маніфесту" id="hash" style="width:min(100%,400px);padding:10px;margin:8px 0"><button id="check">Перевірити</button><div id="result"></div></section>
+<section class="panel"><h2>Допомога та документація</h2><ul><li><a href="INSTALL_EASY.md">Коротке встановлення</a></li><li><a href="ACTIVITY.md">Статистика та активність</a></li><li><a href="https://github.com/DimasikBog/AMID-Offgrid/issues">Повідомити про проблему</a></li><li><a href="https://github.com/DimasikBog/AMID-Offgrid">Код і внески</a></li></ul></section>
+<footer class="muted">Beta software. Перед оновленням зроби backup. Фізичне тестування всіх платформ не підтверджено.</footer></main>
+<script>
+const api='https://api.github.com/repos/DimasikBog/AMID-Offgrid';
+(async()=>{try{let [r,l]=await Promise.all([fetch(api),fetch(api+'/releases/latest')]);let d=await r.json(),rel=await l.json();document.querySelector('#metrics').innerHTML=[['Stars',d.stargazers_count],['Forks',d.forks_count],['Issues',d.open_issues_count],['Release downloads',rel.assets?.reduce((a,x)=>a+x.download_count,0)||0]].map(([k,v])=>'<div class="metric"><div class="muted">'+k+'</div><div class="num">'+v+'</div></div>').join('');document.querySelector('#release').textContent='Latest public release: '+(rel.tag_name||'unknown')+' · '+(rel.name||'');}catch(e){document.querySelector('#metrics').textContent='Public API unavailable; retry later.';document.querySelector('#release').textContent='Release info unavailable.'}});
+document.querySelector('#check').onclick=async()=>{let f=document.querySelector('#file').files[0],expected=document.querySelector('#hash').value.trim().toLowerCase().replace(/^sha256[:= ]*/,'');if(!f||expected.length!==64){document.querySelector('#result').textContent='Choose file and enter 64-character SHA-256.';return;}let digest=await crypto.subtle.digest('SHA-256',await f.arrayBuffer());let actual=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');document.querySelector('#result').textContent=(actual===expected?'MATCH':'MISMATCH')+' · '+actual;};
+</script></html>
