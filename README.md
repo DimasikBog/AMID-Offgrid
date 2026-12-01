@@ -1,3 +1,23 @@
+<!-- AMID_INSTALL_ACTIVITY -->
+## AMID Offgrid — швидке встановлення та статус
+
+**Актуальний тестовий реліз:** [0.13.0-beta.22](https://github.com/DimasikBog/AMID-Offgrid/releases/tag/v0.13.0-beta.22) · [Всі релізи](https://github.com/DimasikBog/AMID-Offgrid/releases) · [Встановлення](docs/INSTALL_EASY.md) · [Активність та статистика](docs/ACTIVITY.md)
+
+| Платформа | Швидкий шлях |
+|---|---|
+| Android | [Завантаж APK із релізу](https://github.com/DimasikBog/AMID-Offgrid/releases/tag/v0.13.0-beta.22) — Android 8+, ARM64; перед встановленням перевір джерело та маніфест. |
+| iPhone | [Вебверсія](https://dimasikbog.github.io/AMID-Offgrid/) — Safari → Поділитися → На екран Додому. Для native IPA потрібне підписування. |
+| Windows | Завантаж ZIP із релізу, розпакуй усю папку й запускай amid_offgrid.exe. |
+| Linux | ZIP із релізу: розпакувати та запускати amid_offgrid; системні залежності можуть відрізнятися. |
+| macOS | ZIP із релізу; unsigned-кандидат може потребувати процедури довіри/підписування. |
+| Web | [Відкрити](https://dimasikbog.github.io/AMID-Offgrid/) — для iPhone додати на головний екран через Safari. |
+| Wear OS | APK для годинника та інструкція в релізі; встановлення через ADB. |
+| Apple Watch | Кандидат watchOS потребує підписування; встановлення ще не підтверджено на фізичному пристрої. |
+
+> Beta-програмне забезпечення. CI/емуляторні результати не означають, що перевірено кожен фізичний пристрій. Перед оновленням збережи резервну копію; карти й GGUF зберігай окремо.
+
+---
+
 # AMID Offgrid 0.13.0
 
 [English](README.en.md) · [Швидкий старт](docs/QUICKSTART.md) · [Участь](CONTRIBUTING.md) · [Безпека](SECURITY.md) · [Ліцензія MIT](LICENSE)
