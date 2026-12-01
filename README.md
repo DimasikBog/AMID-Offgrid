@@ -3,7 +3,7 @@
 
 AMID Offgrid готується до тестування на iPhone, Windows, Android, macOS, Linux, Web, Apple Watch та Wear OS. **Першочергове фізичне тестування:** iPhone і Windows (ASUS TUF Gaming F15). Інші платформи перевірятимуть CI та добровільні тестери.
 
-- [Програма бета-тестування, оцінки й звіти](docs/BETA_TESTING.md)
+- [Публічний рейтинг і статистика тестування](docs/beta-dashboard.html)\n- [Програма бета-тестування, оцінки й звіти](docs/BETA_TESTING.md)
 - [Матриця платформ і статусів](docs/PLATFORM_MATRIX.md)
 - [Залишити оцінку / bug report](https://github.com/DimasikBog/AMID-Offgrid/issues/new?template=beta-feedback.yml)
 
