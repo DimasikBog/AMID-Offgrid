@@ -36,7 +36,7 @@ class AppStore extends ChangeNotifier {
   static const notesId = 'amid-personal-notes';
   static const webPagesId = 'amid-saved-web';
   static const starterId = 'amid-mobile-starter';
-  static const starterRevision = 3;
+  static const starterRevision = 4;
   String draft = '', selectedModel = '', selectedMap = '';
   Future<void> _writes = Future.value();
   bool _closed = false;
