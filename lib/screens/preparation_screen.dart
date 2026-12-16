@@ -5,6 +5,7 @@ import '../models/data.dart';
 import '../services/services.dart';
 import '../widgets/common.dart';
 import 'emergency_screen.dart';
+import 'survival_screen.dart';
 
 /// A live inventory, not a network, file-integrity or emergency-service test.
 class PreparationScreen extends StatefulWidget {
@@ -169,6 +170,17 @@ class _PreparationScreenState extends State<PreparationScreen> {
                       const SizedBox(height: 8),
                       const Text(
                         'Зовнішні посилання можуть потребувати інтернету. Збережені моделі й детальні карти не входять у резервну копію матеріалів.',
+                      ),
+                      const SizedBox(height: 10),
+                      FilledButton.tonalIcon(
+                        onPressed: () => Navigator.push<void>(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => SurvivalScreen(services: services),
+                          ),
+                        ),
+                        icon: const Icon(Icons.menu_book_outlined),
+                        label: const Text('Посібник з виживання'),
                       ),
                       const SizedBox(height: 10),
                       OutlinedButton.icon(
