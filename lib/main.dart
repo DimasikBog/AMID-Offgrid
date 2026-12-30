@@ -11,6 +11,7 @@ import 'services/services.dart';
 import 'screens/basic.dart';
 import 'screens/emergency_screen.dart';
 import 'screens/preparation_screen.dart';
+import 'screens/survival_screen.dart';
 import 'screens/assistant_screen.dart';
 import 'screens/packs_screen.dart';
 import 'screens/map_screen.dart';
@@ -474,6 +475,14 @@ class _OffgridShellState extends State<OffgridShell>
                                 ),
                               ),
                             );
+                          case 'survival':
+                            Navigator.push<void>(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    SurvivalScreen(services: services),
+                              ),
+                            );
                           case 'catalog':
                             _catalog();
                           case 'account':
@@ -492,6 +501,10 @@ class _OffgridShellState extends State<OffgridShell>
                         PopupMenuItem(
                           value: 'preparation',
                           child: Text('Перед дорогою'),
+                        ),
+                        PopupMenuItem(
+                          value: 'survival',
+                          child: Text('Посібник з виживання'),
                         ),
                         PopupMenuItem(
                           value: 'catalog',

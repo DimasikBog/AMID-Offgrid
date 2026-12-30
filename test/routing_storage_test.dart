@@ -25,6 +25,9 @@ void main() {
       (legacy['packs'] as List)
           .firstWhere((p) => p['id'] == AppStore.starterId)
           .remove('bundledRevision');
+      (legacy['articles'] as List).removeWhere(
+        (a) => (a['key'] as String).contains('::survival-'),
+      );
       (legacy['articles'] as List).firstWhere((a) => a['key'] == key)['body'] =
           'Стара довідка';
       await store.backend.save(legacy, reindex: true);
@@ -46,6 +49,12 @@ void main() {
       );
       expect(store.pins.single.name, 'Дім');
       expect(store.favoriteKeys, contains(key));
+      final water = await store.search('кипіння', category: 'Виживання');
+      expect(water.any((a) => a.key.endsWith('::survival-02')), isTrue);
+      expect(
+        store.articles.where((a) => a.category == 'Виживання'),
+        hasLength(12),
+      );
       final refreshed = jsonEncode(store.snapshot());
       await store.close();
       store = await AppStore.open(

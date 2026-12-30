@@ -18,8 +18,8 @@
   },
   "knowledge": {
     "asset": "assets/starter.json",
-    "bytes": 9484,
-    "sha256": "3167f8d99419481289344a4beea27e68c45af7015a0801eed00aa8421f2e9520",
+    "bytes": 29850,
+    "sha256": "6d02b9eedf32e43d4baf29d1b63e0d0e4d0550d209f18e950c680377607ce898",
     "title": "Початковий довідник AMID"
   }
 }
